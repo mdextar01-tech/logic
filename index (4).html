@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logic &amp; Number Theory — مراجعة المنطق</title>
+<meta name="description" content="مراجعة المنطق ونظرية الأعداد: الفصول، القوانين، أسئلة الكتاب بحلولها، واختبار كامل.">
+<meta id="themeColor" name="theme-color" content="#faf9f6">
+<script>try{var p=new URLSearchParams(location.search);var ql=p.get("lang"),qt=p.get("theme"),ch=0;if(ql==="en"||ql==="ar"){localStorage.setItem("ac-lang",ql);p.delete("lang");ch=1;}if(qt==="dark"||qt==="light"){localStorage.setItem("ac-theme",qt);p.delete("theme");ch=1;}if(ch&&history.replaceState){var qs=p.toString();history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash);}}catch(e){}</script>
+<script>try{var s=localStorage.getItem("ac-theme");if(!s)s=window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=s;}catch(e){}</script>
+<style>
+
+:root{
+  --bg:#faf9f6; --bg-2:#f2f0ea; --surface:#fff; --surface-2:#f6f4ee;
+  --ink:#14171a; --ink-2:#555b61; --ink-3:#6b7178;
+  --line:#e7e3da; --line-2:#dcd6ca;
+  --accent:#0f5f52; --accent-2:#0b463c; --wash:#e9f1ee; --wash-2:#f1f7f4;
+  --gold:#a9803a; --wrong:#a83a2f; --wrong-wash:#fbeeeb;
+  --btn-ink:#fff; --ex-bg:#fdf8ef; --ex-line:#efe3cd; --bar-bg:rgba(250,249,246,.86);
+  --r:18px; --r-sm:12px;
+  --shadow:0 1px 2px rgba(20,23,26,.04),0 12px 32px -20px rgba(20,23,26,.28);
+  --font:"SF Arabic","Geeza Pro",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Arabic",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6}
+img,svg{max-width:100%}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+section{scroll-margin-top:76px}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+@media(min-width:900px){.bar{background:var(--bar-bg);-webkit-backdrop-filter:saturate(140%) blur(10px);backdrop-filter:saturate(140%) blur(10px)}}
+.bar-in{max-width:860px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;flex:0 0 auto;min-width:0}
+.mark{flex:0 0 auto;width:27px;height:27px;border-radius:8px;background:var(--accent);color:var(--btn-ink);display:grid;place-items:center;font-size:11.5px;font-weight:700;letter-spacing:.02em}
+.bt{display:flex;flex-direction:column;min-width:0}
+.bt b{font-size:14px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;line-height:1.15}
+.bs{font-size:11px;color:var(--ink-3);line-height:1.2;margin-top:2px;white-space:nowrap}
+.bs bdi{unicode-bidi:isolate}
+.nav{margin-inline-start:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:0 0 auto;padding:7px 11px;border-radius:99px;font-size:13px;color:var(--ink-2);text-decoration:none;white-space:nowrap;transition:background .18s,color .18s}
+.nav a:hover{background:var(--surface-2);color:var(--ink)}
+
+/* ---------- hero ---------- */
+.hero{padding-block:34px 20px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-40% -10% auto;height:420px;background:radial-gradient(60% 60% at 70% 20%,rgba(15,95,82,.07),transparent 70%);pointer-events:none;transform:translateY(var(--hpy,0px));will-change:transform}
+h1{font-size:clamp(30px,7.2vw,46px);line-height:1.18;font-weight:750;letter-spacing:-.025em;margin:0 0 12px}
+h1 em{font-style:normal;color:var(--accent)}
+.hero-t{font-size:clamp(31px,8.6vw,56px);line-height:1.14;letter-spacing:-.03em;margin:0 0 22px;max-width:22ch;animation:rise .7s cubic-bezier(.22,1,.36,1) both}
+.hero-t em{display:block;color:var(--accent)}
+.hero-art{display:none}
+.hero-art svg{animation:floaty 8s ease-in-out infinite alternate}
+.hero-art svg path[stroke]{stroke-dasharray:620;stroke-dashoffset:620;animation:draw 1.8s cubic-bezier(.22,1,.36,1) .2s forwards}
+.hero-art svg path[stroke]:nth-of-type(2){animation-delay:.45s}
+@keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(min-width:900px){
+  .hero{max-width:1040px;display:grid;grid-template-columns:1fr 320px;align-items:center;gap:30px;padding-block:40px 32px}
+  .hero-art{display:block;direction:ltr;opacity:.9;animation:rise .9s cubic-bezier(.22,1,.36,1) .1s both}
+  .hero-t{font-size:clamp(38px,4.4vw,54px);max-width:24ch}
+}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;animation:rise .7s cubic-bezier(.22,1,.36,1) .08s both}
+.stats{animation:rise .7s cubic-bezier(.22,1,.36,1) .16s both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.btn{appearance:none;border:1px solid transparent;border-radius:14px;padding:14px 20px;font:inherit;font-size:15.5px;font-weight:650;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .16s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease;min-height:52px}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);color:var(--btn-ink);box-shadow:0 10px 24px -14px rgba(15,95,82,.9)}
+.btn-primary:hover{background:var(--accent-2)}
+.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.btn-ghost:hover{border-color:var(--ink-3)}
+.btn-block{width:100%}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.stat{display:flex;align-items:baseline;gap:7px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:12.5px;color:var(--ink-2)}
+.stat b{color:var(--ink);font-weight:700;font-size:13px}
+.stat.accent{border-color:#cfe0da;background:var(--wash-2);color:var(--accent)}
+
+/* ---------- section heads ---------- */
+.sec{padding-block:34px 6px;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.num{font-family:var(--mono);font-size:12px;color:var(--ink-3);letter-spacing:.08em}
+h2{font-size:clamp(21px,4.6vw,26px);font-weight:720;letter-spacing:-.02em;margin:0}
+.sec p.lead{color:var(--ink-2);font-size:14px;margin:2px 0 18px;max-width:44em;line-height:1.75}
+
+/* ---------- doc cards ---------- */
+.docs{display:grid;gap:10px}
+@media(min-width:620px){.docs{grid-template-columns:1fr 1fr}}
+.doc{display:flex;align-items:center;gap:14px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;transition:border-color .18s,transform .18s,box-shadow .18s}
+.doc:hover{border-color:var(--line-2);transform:translateY(-1px);box-shadow:var(--shadow)}
+.doc .ico{flex:0 0 42px;height:42px;border-radius:12px;background:var(--wash);color:var(--accent);display:grid;place-items:center}
+.doc .tx{flex:1;min-width:0}
+.doc b{display:block;font-size:15px;font-weight:650;margin-bottom:2px}
+.doc span{font-size:12.5px;color:var(--ink-3)}
+.doc .go{color:var(--ink-3);font-size:18px;transition:transform .18s}
+.doc:hover .go{transform:translateX(-3px);color:var(--accent)}
+
+
+/* ---------- chapter accordions ---------- */
+.chapters{display:grid;gap:10px}
+details.ch{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:border-color .18s,box-shadow .18s}
+details.ch[open]{border-color:#cdded8;box-shadow:var(--shadow)}
+details.ch>summary{list-style:none;cursor:pointer;padding:16px 16px;display:flex;align-items:center;gap:12px;font-size:15.5px;font-weight:650}
+details.ch>summary::-webkit-details-marker{display:none}
+details.ch>summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+details.ch>summary .n{flex:0 0 34px;height:34px;border-radius:11px;background:var(--surface-2);color:var(--accent);display:grid;place-items:center;font-size:13px;font-weight:750;font-family:var(--mono)}
+details.ch[open]>summary .n{background:var(--accent);color:var(--btn-ink)}
+details.ch>summary .t{flex:1;min-width:0}
+details.ch>summary .en{display:block;font-weight:500;font-size:12px;color:var(--ink-3);margin-top:2px;text-align:start}
+details.ch>summary .car{flex:0 0 auto;color:var(--ink-3);font-size:11px;transition:transform .2s}
+details.ch[open]>summary .car{transform:rotate(180deg)}
+details.ch[open]>summary{border-bottom:1px solid var(--line)}
+.body{padding:16px 16px 18px}
+.idea{font-size:15px;line-height:1.95;margin:0 0 14px;color:var(--ink)}
+h3{font-size:11.5px;color:var(--ink-3);font-weight:700;margin:16px 0 8px;letter-spacing:.1em;text-transform:uppercase}
+ul.laws{list-style:none;margin:0;padding:0}
+ul.laws li{padding:9px 0;border-bottom:1px dashed var(--line);font-size:14.5px;line-height:1.7}
+ul.laws li:last-child{border:0;padding-bottom:0}
+ul.laws .f{display:block;direction:ltr;text-align:left;font-family:var(--mono);font-size:12.5px;color:var(--accent);margin-top:4px;background:var(--wash-2);border-radius:8px;padding:4px 8px;line-height:1.6;overflow-x:auto;white-space:nowrap}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.terms li{font-size:12.5px;background:var(--surface-2);border-radius:9px;padding:6px 10px;color:var(--ink-2)}
+.terms b{color:var(--ink);font-weight:650;direction:ltr;display:inline-block}
+.warn{font-size:13px;color:var(--ink-2);background:var(--wash-2);border-inline-start:3px solid var(--accent);border-radius:10px;padding:11px 13px;margin:14px 0 0;line-height:1.8}
+
+/* ---------- videos ---------- */
+.vids{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media(min-width:700px){.vids{grid-template-columns:repeat(4,1fr)}}
+.vid{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:border-color .18s,box-shadow .18s}
+.vid:hover{border-color:var(--line-2);box-shadow:var(--shadow)}
+.vid .slot{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#f3f1ea,#eef4f1);display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.vid .slot .play{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.9);border:1px solid var(--line-2);display:grid;place-items:center;color:var(--accent);direction:ltr;unicode-bidi:isolate}
+.vid .slot .soon{position:absolute;bottom:10px;inset-inline-start:12px;font-size:11px;letter-spacing:.06em;background:rgba(255,255,255,.92);border:1px solid var(--line);color:var(--ink-2);border-radius:99px;padding:3px 9px}
+.vid .slot iframe,.vid .slot video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .cap{padding:11px 12px;display:flex;align-items:flex-start;gap:8px}
+.vid .cap .n{flex:0 0 22px;height:22px;border-radius:8px;background:var(--surface-2);color:var(--accent);display:grid;place-items:center;font-size:12px;font-weight:750;font-family:var(--mono)}
+.vid .cap b{font-size:13px;font-weight:650;display:block;line-height:1.35}
+.vid .cap span{font-size:11px;color:var(--ink-3);display:block;margin-top:1px;text-align:start}
+
+/* ---------- quiz ---------- */
+.modes{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin-bottom:14px}
+.mode{text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 14px;font:inherit;cursor:pointer;transition:border-color .18s,background .18s,box-shadow .18s}
+.mode b{display:block;font-size:14.5px;font-weight:700;margin-bottom:2px}
+.mode span{font-size:12px;color:var(--ink-3);line-height:1.5;display:block}
+.mode[aria-pressed="true"]{border-color:var(--accent);background:var(--wash-2);box-shadow:0 0 0 1px var(--accent) inset}
+.mode[aria-pressed="true"] b{color:var(--accent)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.field{display:flex;align-items:center;gap:10px;margin:14px 0 0;flex-wrap:wrap}
+.field label{font-size:13px;color:var(--ink-2)}
+select{font:inherit;font-size:14px;padding:10px 12px;border-radius:11px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);min-height:44px}
+.panel .hint{font-size:12.5px;color:var(--ink-3);margin:12px 0 0;line-height:1.7}
+.qtop{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--ink-3);margin-bottom:10px;flex-wrap:wrap}
+.qtop .chip{background:var(--surface-2);border-radius:99px;padding:3px 10px;color:var(--ink-2);font-size:12px}
+.qtop .count{margin-inline-start:auto;font-family:var(--mono);color:var(--ink-2)}
+.pbar{height:5px;border-radius:99px;background:var(--bg-2);overflow:hidden;margin-bottom:18px}
+.pbar i{display:block;height:100%;background:var(--accent);width:0;border-radius:99px;transition:width .3s ease}
+.qtext{font-size:clamp(17px,4.4vw,20px);line-height:1.6;font-weight:650;margin:0 0 16px;letter-spacing:-.01em}
+.qtext .en{display:block;direction:ltr;text-align:left}
+.qtext .ar{display:block;direction:rtl;text-align:right;font-weight:600}
+.opts{display:grid;gap:8px;margin-bottom:14px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--ink);font:inherit;font-size:15px;line-height:1.55;text-align:start;cursor:pointer;transition:border-color .15s,background .15s,transform .12s}
+.opt:not(:disabled):hover{border-color:var(--ink-3);background:#fcfbf8}
+.opt:not(:disabled):active{transform:scale(.995)}
+.opt:disabled{cursor:default}
+.opt .letter{flex:0 0 26px;height:26px;border-radius:8px;background:var(--surface-2);color:var(--ink-2);display:grid;place-items:center;font-size:12px;font-weight:700;font-family:var(--mono)}
+.opt .txt{flex:1;min-width:0}
+.opt .txt.ltr{direction:ltr;text-align:left}
+.opt.correct{border-color:var(--accent);background:var(--wash)}
+.opt.correct .letter{background:var(--accent);color:#fff}
+.opt.wrong{border-color:var(--wrong);background:var(--wrong-wash)}
+.opt.wrong .letter{background:var(--wrong);color:#fff}
+.opt.dim{opacity:.5}
+.fb{border:1px solid var(--line);border-radius:13px;padding:13px 14px;margin-bottom:14px;background:var(--surface-2)}
+.fb.ok{border-color:#bcd6cd;background:var(--wash-2)}
+.fb.no{border-color:#e4c3bd;background:var(--wrong-wash)}
+.fb .v{font-size:13.5px;font-weight:750;margin:0 0 6px;display:flex;align-items:center;gap:6px}
+.fb.ok .v{color:var(--accent)}
+.fb.no .v{color:var(--wrong)}
+.fb p{margin:0;font-size:14px;line-height:1.85;color:var(--ink-2)}
+.fb p.en{direction:ltr;text-align:left;font-size:12.5px;margin-top:7px;color:var(--ink-3)}
+.actions{display:flex;gap:10px;align-items:center;justify-content:space-between;min-height:52px}
+.actions .btn{width:auto;padding:12px 22px;font-size:15px}
+.linkbtn{background:none;border:0;color:var(--ink-2);font:inherit;font-size:13px;cursor:pointer;padding:10px 4px;text-decoration:underline;text-underline-offset:3px}
+.linkbtn:hover{color:var(--accent)}
+.result{text-align:center;padding:6px 0 2px}
+.ring{width:132px;height:132px;margin:2px auto 12px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring-track{stroke:var(--line)}
+.ring-val{stroke:var(--accent);transition:stroke-dashoffset 1s cubic-bezier(.22,1,.36,1)}
+#qtext>span{animation:qIn .32s cubic-bezier(.22,1,.36,1) both}
+@keyframes qIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.opts .opt{animation:optIn .34s cubic-bezier(.22,1,.36,1) both}
+.opts .opt:nth-child(2){animation-delay:.045s}
+.opts .opt:nth-child(3){animation-delay:.09s}
+.opts .opt:nth-child(4){animation-delay:.135s}
+.opts .opt:nth-child(5){animation-delay:.18s}
+@keyframes optIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.opt.correct{animation:pop .42s cubic-bezier(.22,1,.36,1)}
+@keyframes pop{0%{transform:scale(1)}38%{transform:scale(1.022)}100%{transform:scale(1)}}
+.opt.wrong{animation:shake .36s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}22%{transform:translateX(4px)}70%{transform:translateX(-3px)}}
+.fb{animation:fbIn .42s cubic-bezier(.22,1,.36,1) both}
+@keyframes fbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pbar>i,.pbar span{transition:width .35s cubic-bezier(.22,1,.36,1)}
+.sec-head .num{display:inline-block}
+.sec.in .num{animation:numIn .55s cubic-bezier(.22,1,.36,1) both}
+@keyframes numIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.nav a{position:relative}
+.nav a:after{content:"";position:absolute;inset-inline:11px;bottom:3px;height:1.5px;border-radius:2px;background:var(--accent);transform:scaleX(0);transform-origin:100% 50%;transition:transform .24s cubic-bezier(.22,1,.36,1)}
+.nav a:hover:after{transform:scaleX(1)}
+.vid .slot .play{transition:transform .3s cubic-bezier(.22,1,.36,1),background .2s}
+.vid:hover .slot .play{transform:scale(1.1)}
+.ring .val{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;font-weight:750;letter-spacing:-.02em}
+.ring .val small{display:block;font-size:11px;font-weight:600;color:var(--ink-3);letter-spacing:.06em}
+.result h3{margin:0 0 4px;font-size:19px;font-weight:700;letter-spacing:-.01em;text-transform:none;color:var(--ink)}
+.result .sub{font-size:13.5px;color:var(--ink-2);margin:0 0 16px}
+.brk{text-align:start;margin:0 0 16px;border-top:1px solid var(--line)}
+.brk .row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.brk .row span{color:var(--ink-2)}
+.brk .row b{font-family:var(--mono);font-size:12.5px;color:var(--ink)}
+.brk .row b.full{color:var(--accent)}
+
+/* ---------- book questions ---------- */
+ol.qs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ol.qs>li{background:var(--surface);border:1px solid var(--line);border-radius:14px;transition:border-color .18s;overflow:hidden}
+ol.qs>li:hover,ol.qs>li.open{border-color:var(--line-2)}
+.qbtn{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:start;background:none;border:0;padding:13px 15px;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.qbtn .idx{flex:0 0 26px;height:26px;border-radius:8px;background:var(--surface-2);color:var(--ink-3);display:grid;place-items:center;font-size:11.5px;font-family:var(--mono);font-weight:700;margin-top:2px}
+.qbtn .qtx{flex:1;min-width:0}
+.qbtn b{display:block;font-weight:650;font-size:14.5px;line-height:1.6;margin-bottom:3px}
+.qbtn .pref{display:block;font-size:12px;color:var(--ink-3);line-height:1.8}
+.qbtn .chev{flex:0 0 auto;color:var(--ink-3);font-size:11px;margin-top:5px;transition:transform .2s}
+ol.qs>li.open .qbtn .chev{transform:rotate(180deg)}
+.qpanel{border-top:1px solid var(--line);padding:14px 15px 16px}
+.qslide{margin:0 0 14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.qslide a{display:block;line-height:0}
+.qslide img{display:block;width:100%;height:auto}
+.qslide figcaption{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;font-size:11.5px;color:var(--ink-3);background:var(--surface-2);line-height:1.6}
+.qsteps{margin:0;padding-inline-start:20px;display:grid;gap:7px}
+.qsteps li{background:none;border:0;padding:0;font-size:13.5px;line-height:1.85;color:var(--ink-2)}
+.qsteps li::marker{color:var(--ink-3);font-family:var(--mono);font-size:12px}
+.qans{margin:12px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--wash-2);display:flex;gap:10px;align-items:baseline;font-size:13.5px}
+.qans span{color:var(--ink-3);font-size:11.5px;flex:0 0 auto}
+.qans b{font-weight:650;color:var(--ink);line-height:1.7}
+.tfq{display:block;font-weight:600;font-size:14px;line-height:1.6;direction:ltr;text-align:start;unicode-bidi:isolate;font-family:inherit}
+.tfbody{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.tfverdict{flex:0 0 auto;font-size:12.5px;font-weight:700;border-radius:8px;padding:3px 10px;border:1px solid var(--line);white-space:nowrap;line-height:1.6}
+.tfverdict.t{color:var(--accent);background:var(--wash-2);border-color:#bcd6cd}
+.tfverdict.f{color:var(--wrong);background:var(--wrong-wash);border-color:#e4c3bd}
+.tfwhy{margin:0;flex:1;min-width:200px;font-size:13.5px;line-height:1.85;color:var(--ink-2)}
+.genrow{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.genbtn{font:inherit;font-size:12.5px;font-weight:650;color:var(--accent);background:var(--wash-2);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);border-radius:9px;padding:7px 12px;cursor:pointer;transition:background .18s,transform .18s}
+.genbtn:hover{background:var(--wash);transform:translateY(-1px)}
+.genbtn:active{transform:none}
+.genrow span{font-size:11.5px;color:var(--ink-3)}
+@media (prefers-reduced-motion:reduce){.qbtn .chev{transition:none}}
+
+/* ---------- book download ---------- */
+.bookcard{display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;text-decoration:none;transition:border-color .18s,box-shadow .18s,transform .18s}
+.bookcard:hover{border-color:var(--line-2);box-shadow:var(--shadow);transform:translateY(-1px)}
+.bookcard .cover{flex:0 0 54px;height:70px;border-radius:8px;background:linear-gradient(160deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;box-shadow:0 8px 18px -12px rgba(15,95,82,.9)}
+.bookcard b{display:block;font-size:16px;font-weight:700;margin-bottom:3px}
+.bookcard span{font-size:13px;color:var(--ink-2)}
+
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);margin-top:44px;padding-block:24px 40px;font-size:12.5px;color:var(--ink-3);line-height:1.9;text-align:center}
+.foot b{color:var(--ink-2);font-weight:600}
+
+
+/* ---------- dark theme ---------- */
+html[data-theme="dark"]{
+  --bg:#0d1211; --bg-2:#121817; --surface:#161c1a; --surface-2:#1b2220;
+  --ink:#e8ecea; --ink-2:#a4aeaa; --ink-3:#8b9691;
+  --line:#242c29; --line-2:#313a37;
+  --accent:#57c3aa; --accent-2:#7ad3be; --wash:#17322c; --wash-2:#14251f;
+  --gold:#d5a862; --wrong:#e28374; --wrong-wash:#2a1a17;
+  --btn-ink:#08120f; --ex-bg:#1d1a13; --ex-line:#39301f; --bar-bg:rgba(13,18,17,.86);
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 16px 38px -24px rgba(0,0,0,.95);
+}
+html[data-theme="dark"] .hero:before{background:radial-gradient(60% 60% at 70% 20%,rgba(87,195,170,.10),transparent 70%)}
+html[data-theme="dark"] .fig{background:var(--surface-2);border-color:var(--line)}
+html[data-theme="dark"] .fig svg [stroke="#0f5f52"],html[data-theme="dark"] .hero-art svg [stroke="#0f5f52"]{stroke:#57c3aa}
+html[data-theme="dark"] .fig svg [fill="#0f5f52"],html[data-theme="dark"] .hero-art svg [fill="#0f5f52"]{fill:#57c3aa}
+html[data-theme="dark"] .fig svg [stroke="#555b61"],html[data-theme="dark"] .hero-art svg [stroke="#555b61"]{stroke:#b7c1bd}
+html[data-theme="dark"] .fig svg [fill="#555b61"],html[data-theme="dark"] .hero-art svg [fill="#555b61"]{fill:#b7c1bd}
+html[data-theme="dark"] .fig svg [stroke="#a83a2f"],html[data-theme="dark"] .hero-art svg [stroke="#a83a2f"]{stroke:#e28374}
+html[data-theme="dark"] .fig svg [stroke="#dbe7e2"],html[data-theme="dark"] .hero-art svg [stroke="#dbe7e2"]{stroke:#3a4643}
+html[data-theme="dark"] .fig svg [stroke="#a9803a"],html[data-theme="dark"] .hero-art svg [stroke="#a9803a"]{stroke:#d5a862}
+html[data-theme="dark"] .fig svg [stroke="#e2ded4"],html[data-theme="dark"] .hero-art svg [stroke="#e2ded4"]{stroke:#2c3532}
+html[data-theme="dark"] .fig svg [stroke="#cfd8d3"],html[data-theme="dark"] .hero-art svg [stroke="#cfd8d3"]{stroke:#3a4643}
+html[data-theme="dark"] .fig svg [stroke="#8d9399"],html[data-theme="dark"] .hero-art svg [stroke="#8d9399"]{stroke:#78837f}
+html[data-theme="dark"] .fig svg [fill="#8d9399"],html[data-theme="dark"] .hero-art svg [fill="#8d9399"]{fill:#78837f}
+html[data-theme="dark"] .fig svg [fill="#a9803a"]{fill:#d5a862}
+html[data-theme="dark"] .vid .slot{background:linear-gradient(135deg,#1a2220,#16241f)}
+html[data-theme="dark"] .vid .slot .play{background:rgba(22,28,26,.9)}
+html[data-theme="dark"] .theme-btn .i-moon{display:none}
+html[data-theme="light"] .theme-btn .i-sun{display:none}
+
+/* theme toggle */
+.bar-btn{flex:0 0 auto;width:34px;height:34px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);display:grid;place-items:center;cursor:pointer;padding:0;transition:background .18s,color .18s,border-color .18s,transform .18s}
+.bar-btn:hover{color:var(--accent);border-color:var(--line-2);transform:translateY(-1px)}
+.bar-btn:active{transform:scale(.95)}
+.bar-btn svg{display:block}
+
+/* ---------- solved example ---------- */
+.ex{margin:14px 0 0;background:var(--ex-bg);border:1px solid var(--ex-line);border-inline-start:3px solid var(--gold);border-radius:12px;padding:12px 13px}
+.ex-h{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.ex-t{font-size:10.5px;font-weight:750;letter-spacing:.09em;color:var(--gold)}
+.ex-p{margin-inline-start:auto;font-size:11px;color:var(--ink-3);font-family:var(--mono)}
+.ex-q{font-size:13.5px;line-height:1.8;margin:0 0 8px;color:var(--ink)}
+.ex-q bdi{font-family:var(--mono);font-size:12.5px}
+.ex-s{list-style:none;margin:0;padding:0}
+.ex-s li{font-family:var(--mono);font-size:12px;line-height:1.75;color:var(--ink-2);direction:ltr;text-align:left;padding:2px 0;overflow-x:auto;white-space:nowrap}
+@media(max-width:520px){.ex-s li{white-space:normal}}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal,.reveal.in{opacity:1;transform:none;transition:none}}
+
+/* ---------- motion ---------- */
+.prog{position:fixed;inset-block-start:0;inset-inline-start:0;height:2px;width:100%;background:var(--accent);z-index:70;transform:scaleX(0);transform-origin:left center;will-change:transform;border-start-end-radius:2px;border-end-end-radius:2px}
+html[dir="rtl"] .prog{transform-origin:right center}
+.spot{position:relative}
+.spot:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .28s ease;background:radial-gradient(220px 220px at var(--mx,50%) var(--my,50%),rgba(15,95,82,.07),transparent 72%)}
+.spot:hover:after,.spot:focus-within:after{opacity:1}
+.doc:active,.vid:active,.bookcard:active{transform:scale(.995)}
+.vid:hover{transform:translateY(-2px)}
+.bookcard:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+details.ch>summary:hover .n{transform:scale(1.06)}
+details.ch>summary .n{transition:transform .22s cubic-bezier(.22,1,.36,1),background .2s,color .2s}
+details.ch[open] .body> *{animation:bodyIn .46s cubic-bezier(.22,1,.36,1) both}
+details.ch[open] .body> *:nth-child(2){animation-delay:.05s}
+details.ch[open] .body> *:nth-child(3){animation-delay:.09s}
+details.ch[open] .body> *:nth-child(4){animation-delay:.13s}
+details.ch[open] .body> *:nth-child(5){animation-delay:.17s}
+details.ch[open] .body> *:nth-child(6){animation-delay:.21s}
+details.ch[open] .body> *:nth-child(7){animation-delay:.25s}
+@keyframes bodyIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.btn:hover{transform:translateY(-1px)}
+.mode:hover{border-color:var(--line-2);transform:translateY(-1px)}
+@media (prefers-reduced-motion:reduce){.prog{transition:none}.spot:after{display:none}.btn:hover,.mode:hover,.vid:hover,.bookcard:hover{transform:none}
+  .hero-art svg,.hero-art svg path[stroke],details.ch[open] .fig,details.ch[open] .fig svg path[stroke],details.ch[open] .body>*,#qtext>span,.opts .opt,.fb,.opt.correct,.opt.wrong,.sec.in .num{animation:none!important;stroke-dashoffset:0!important;opacity:1!important;transform:none!important}
+  .ring-val{transition:none}}
+
+/* ---------- figures ---------- */
+.fig{margin:16px 0 0;background:var(--wash-2);border:1px solid #dbe7e2;border-radius:14px;padding:12px 12px 8px}
+details.ch[open] .fig{animation:figIn .5s cubic-bezier(.22,1,.36,1) both}
+details.ch[open] .fig svg path[stroke]{stroke-dasharray:520;stroke-dashoffset:520;animation:draw 1.15s cubic-bezier(.22,1,.36,1) .1s forwards}
+details.ch[open] .fig svg path[stroke]:nth-of-type(2){animation-delay:.2s}
+details.ch[open] .fig svg path[stroke]:nth-of-type(3){animation-delay:.3s}
+details.ch[open] .fig svg path[stroke]:nth-of-type(4){animation-delay:.4s}
+@keyframes figIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.fig svg{display:block;width:100%;height:auto;max-height:200px;margin:0 auto;direction:ltr}
+.fig figcaption{font-size:11.5px;color:var(--ink-2);text-align:center;margin-top:6px;line-height:1.65}
+.fig text{font-family:var(--font)}
+.chip.out{background:#fdf4e5;color:#8a6320;border:1px solid #efdfc4;margin-inline-start:6px;font-size:11px;padding:2px 8px}
+@media(max-width:520px){
+  .wrap{padding:0 16px}
+  .bar-in{padding:9px 16px;gap:10px}
+  .nav{gap:0;-webkit-mask-image:linear-gradient(to left,transparent 0,#000 18px);mask-image:linear-gradient(to left,transparent 0,#000 18px)}
+  .nav a{padding:6px 9px;font-size:12.5px}
+  .hero{padding-block:24px 16px}
+  .hero-t{font-size:clamp(28px,8.6vw,38px);margin-bottom:18px}
+  .sec{padding-block:26px 4px}
+  .modes{grid-template-columns:1fr}
+  .stat{font-size:12px;padding:6px 11px}
+  .panel{padding:15px}
+  .fig svg{max-height:170px}
+}
+
+.vid .cap > span{min-width:0}
+.vid .cap > span > span{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+@media(max-width:640px){
+  .vid .cap b{font-size:12.5px;line-height:1.4}
+  .vid .cap .n{display:none}
+  .vid .cap{padding:10px 11px}
+}
+
+
+/* ---------- english / LTR ---------- */
+.lang-btn{width:auto;padding:0 11px;font:inherit;font-size:12px;font-weight:750;letter-spacing:.02em;color:var(--ink-2)}
+.lang-btn:hover{color:var(--accent)}
+html[dir="ltr"]{--font:"Inter","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+html[dir="ltr"] .doc .go{transform:scaleX(-1)}
+html[dir="ltr"] .doc:hover .go{transform:scaleX(-1) translateX(-3px)}
+html[dir="ltr"] .hero-art{order:2}
+html[dir="ltr"] .sec-head .num{animation-name:numInL}
+@keyframes numInL{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+html[dir="ltr"] .nav a:after{transform-origin:0 50%}
+html[dir="ltr"] .ex-q,html[dir="ltr"] .idea,html[dir="ltr"] .lead{text-align:left}
+
+html[lang="en"] .terms .gl{display:none}
+.terms .gl{opacity:.85}
+
+/* ================= premium motion layer v2 ================= */
+/* --- sticky bar --- */
+.bar{transition:box-shadow .32s ease,background .32s ease,border-color .32s ease}
+.bar.is-stuck{box-shadow:0 16px 40px -30px rgba(20,23,26,.75);border-bottom-color:var(--line-2)}
+.bar .bs{transition:opacity .24s ease,transform .24s ease}
+.bar.is-stuck .bs{opacity:0;transform:translateY(-3px)}
+.bar .mark{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+.bar.is-stuck .mark{transform:scale(.92);box-shadow:0 6px 16px -10px rgba(15,95,82,.9)}
+html[data-theme="dark"] .bar.is-stuck{box-shadow:0 18px 44px -30px rgba(0,0,0,.95)}
+
+/* --- intro --- */
+.intro{display:none;position:fixed;inset:0;z-index:90;background:var(--bg);place-items:center;opacity:1;transition:opacity .42s ease;pointer-events:none}
+.intro.show{display:grid}
+.intro.done{opacity:0;visibility:hidden}
+.intro-in{display:flex;align-items:center;gap:12px;color:var(--accent)}
+.intro-mark{font-size:19px;font-weight:800;letter-spacing:.03em;border:2px solid currentColor;border-radius:11px;width:44px;height:44px;display:grid;place-items:center}
+.intro-wave{width:132px;height:42px;color:var(--accent)}
+.intro-wave path{stroke-dasharray:230;stroke-dashoffset:230;animation:draw 1s cubic-bezier(.22,1,.36,1) forwards}
+@media (prefers-reduced-motion:reduce){.intro{display:none!important}}
+
+/* --- pinned phasor lab --- */
+.lab{display:none;position:relative;height:118vh;margin:6px 0 0}
+@media(min-width:900px){.lab{display:block}}
+.lab-pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden}
+.lab-stage{position:relative;width:min(560px,86vw);color:var(--accent);transform:scale(calc(1 + var(--lp,0) * .05));transition:transform .1s linear,opacity .18s linear}
+.lab-svg{display:block;width:100%;height:auto;direction:ltr}
+.lab-wave{stroke-dasharray:620;stroke-dashoffset:620}
+.lab.drawn .lab-wave{animation:draw 1.6s cubic-bezier(.22,1,.36,1) forwards}
+.lab-arm{transform-origin:170px 120px}
+.lab-hub{fill:var(--accent)}
+.lab-meta{position:absolute;inset-block-end:2%;inset-inline-start:50%;transform:translateX(-50%);display:flex;align-items:baseline;gap:8px;font-family:var(--mono);color:var(--ink-2)}
+.lab-deg{font-size:22px;font-weight:700;color:var(--ink);letter-spacing:.02em}
+.lab-phi{font-size:13px;color:var(--ink-3)}
+@media(min-width:900px){.lab{height:150vh}.lab-stage{width:min(660px,58vw)}}
+@media (prefers-reduced-motion:reduce){
+  .lab{height:auto;margin:18px 0}
+  .lab-pin{position:static;height:auto;padding:24px 0}
+  .lab-wave{stroke-dashoffset:0}
+  .lab-stage{transform:none}
+}
+
+/* --- marquee --- */
+.marq{overflow:hidden;border-block:1px solid var(--line);background:var(--surface-2);padding-block:9px;margin:0}
+.marq-track{display:flex;gap:26px;width:max-content;direction:ltr;animation:marq 38s linear infinite;will-change:transform}
+.marq-track span{font-family:var(--mono);font-size:12px;color:var(--ink-2);white-space:nowrap}
+.marq:hover .marq-track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marq-track{animation:none;transform:none}}
+
+/* --- tilt / border glow --- */
+.ch,.doc,.bookcard{transform-style:preserve-3d}
+.ch.tilt-on,.doc.tilt-on,.bookcard.tilt-on{transition:transform .12s linear,box-shadow .3s ease,border-color .3s ease;transform:perspective(900px) rotateX(var(--ty,0deg)) rotateY(var(--tx,0deg)) translateY(-2px);box-shadow:0 18px 40px -30px rgba(20,23,26,.55)}
+.ch.tilt-on{border-color:var(--line-2)}
+details.ch.spot:after{background:radial-gradient(300px 300px at var(--mx,50%) var(--my,50%),rgba(15,95,82,.09),transparent 70%)}
+html[data-theme="dark"] details.ch.spot:after{background:radial-gradient(300px 300px at var(--mx,50%) var(--my,50%),rgba(88,214,180,.10),transparent 70%)}
+
+/* --- buttons / options micro-interactions --- */
+.btn,.mode,.opt,.playbig{overflow:hidden}
+.btn{will-change:transform}
+.opt{transition:transform .16s cubic-bezier(.22,1,.36,1),border-color .2s,background .2s,box-shadow .2s}
+.opt:not(:disabled):hover{transform:translateY(-1px);border-color:var(--line-2);box-shadow:0 10px 24px -20px rgba(20,23,26,.6)}
+.opt:not(:disabled):active{transform:scale(.995)}
+.ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.16;transform:scale(0);animation:rip .62s cubic-bezier(.22,1,.36,1) forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ripple{display:none}}
+
+/* --- section title word reveal --- */
+.sec-head h2 .w{display:inline-block;overflow:hidden;vertical-align:bottom}
+.sec-head h2 .w>i{display:inline-block;font-style:normal;transform:translateY(115%);opacity:0;transition:transform .78s cubic-bezier(.22,1,.36,1),opacity .5s ease;transition-delay:var(--d,0s)}
+.sec.in .sec-head h2 .w>i{transform:none;opacity:1}
+@media (prefers-reduced-motion:reduce){.sec-head h2 .w>i{transform:none!important;opacity:1!important}}
+
+/* --- featured video --- */
+.vid.feature{grid-column:1/-1;display:grid;grid-template-columns:1fr;background:var(--surface);max-width:380px;margin-inline:auto;width:100%}
+.vid.feature .slot{aspect-ratio:9/16;width:100%;height:auto;background:#0d1211;border-bottom:1px solid var(--line);overflow:hidden;border-radius:0}
+.vid.feature .slot .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid.feature .slot .playbig{position:absolute;inset:0;margin:auto;width:62px;height:62px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(12,18,16,.55);backdrop-filter:blur(6px);display:grid;place-items:center;cursor:pointer;transition:transform .28s cubic-bezier(.22,1,.36,1),background .2s}
+.vid.feature .slot .playbig:hover{transform:scale(1.08);background:rgba(12,18,16,.72)}
+.vid.feature .slot .playbig .tri{width:0;height:0;border-left:16px solid #fff;border-block:10px solid transparent;margin-inline-start:4px;direction:ltr}
+.vid.feature .slot .dur{position:absolute;inset-block-end:9px;inset-inline-end:9px;font-family:var(--mono);font-size:11px;color:#fff;background:rgba(12,18,16,.6);border-radius:7px;padding:2px 7px}
+.vid.feature .slot video{position:absolute;inset:0;width:100%;height:100%;background:#000;object-fit:contain}
+.vid.feature .vmeta{display:flex;flex-direction:column;gap:12px;padding:14px 16px 16px}
+.vid.feature .cap{padding:0;align-items:center}
+.vid.feature .cap b{font-size:15px}
+.vid.feature .cap span{font-size:12px}
+.vid.feature .openv{font-size:12.5px;color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 30%,transparent);padding-bottom:1px;width:max-content}
+.vid.soonwide{grid-column:1/-1}
+.vid.soonwide .slot{aspect-ratio:16/9;width:100%}
+.vid .slot.soon .play{opacity:.38}
+.vid .slot.soon{cursor:default}
+.vid.feature .openv:hover{border-bottom-color:var(--accent)}
+.vid .cap b .t-ar,.vid .cap b .t-en{font-size:inherit;color:inherit;font-weight:inherit;margin:0}
+.vid .cap .t-ar,.vid .cap .t-en{margin-top:0}
+.vid .slot.is-playing{cursor:default}
+@media(min-width:700px){
+  .vid.soonwide{grid-column:span 2}
+  .vid.soonwide .slot{aspect-ratio:auto;height:420px;width:min(236px,100%);margin-inline:auto}
+  .vid.feature{grid-template-columns:1fr;max-width:380px;grid-column:span 2;margin-inline:auto}
+  .vid.feature .slot{aspect-ratio:auto;height:420px;width:min(236px,100%);margin-inline:auto;border-bottom:1px solid var(--line);border-inline-end:0;border-radius:0}
+  .vid.feature .slot .poster{object-fit:cover;object-position:center 18%}
+  .vid.feature .vmeta{padding:15px 18px 17px;gap:9px}
+  .vid.feature .cap b{font-size:14.5px}
+  .vid.feature .vmeta{padding:22px 22px;gap:14px}
+}
+.vid .slot .soon{display:inline-block}
+
+
+
+
+.parts{display:flex;gap:2px;background:var(--surface-2);border-radius:99px;padding:2px;margin-inline-end:6px;flex:0 0 auto}
+.parts a{font-size:12px;padding:5px 10px;border-radius:99px;color:var(--ink-3);text-decoration:none;font-weight:600;line-height:1.4}
+.parts a.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(20,23,26,.10)}
+html[lang="ar"] .t-en{display:none}
+html[lang="en"] .t-ar{display:none}
+.ltr{direction:ltr;text-align:start;unicode-bidi:isolate}
+.qtext.ltr{text-align:left}
+.qs .qsteps{direction:ltr;text-align:left;unicode-bidi:isolate}
+.qs .qans{direction:ltr;text-align:left;unicode-bidi:isolate}
+ul.laws li .ltxt{display:block;direction:ltr;text-align:left}
+.ex-s li{text-align:left}
+.fb .fbwhy{display:block;text-align:left;direction:ltr;margin-top:5px;line-height:1.65}
+.qtop .count{direction:ltr}
+.qbtn .pref bdi{unicode-bidi:isolate}
+.qs .qans b{color:var(--accent);font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.lg-note{font-size:12.5px;color:var(--ink-3);line-height:1.75;margin:14px 0 0}
+.hero-t .en-sub{display:block;font-size:15px;font-weight:600;color:var(--ink-3);margin-top:8px}
+@media(max-width:620px){.parts{order:-1;margin:0 0 6px}.bar-in{flex-wrap:wrap}}
+
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top"><span class="mark">LG</span><span class="bt"><b>Logic</b><span class="bs">المنطق ونظرية الأعداد</span></span></a>
+    <nav class="nav">
+      <a href="#videos">الفيديو</a>
+      <a href="#chapters">الشرح</a>
+      <a href="#exam">الاختبار</a>
+      <a href="#qs">الأسئلة</a>
+    </nav>
+    <div class="parts" role="group" aria-label="التنقل بين الأجزاء"><a href="/physics/">الفيزياء</a><a class="on" href="/logic/" aria-current="page">لوجيك</a><a href="/ai/">AI</a><a href="/mechanics/">ميكانيكا</a></div>
+    <button class="bar-btn lang-btn" id="langBtn" type="button" aria-label="Switch to English">EN</button>
+    <button class="theme-btn bar-btn" id="themeBtn" type="button" aria-label="الوضع الليلي" aria-pressed="false">
+      <svg class="i-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M6.2 6.2 4.7 4.7M19.3 19.3l-1.5-1.5M17.8 6.2l1.5-1.5M4.7 19.3l1.5-1.5"/></svg>
+    </button>
+  </div>
+</div>
+
+<main id="main">
+<header class="hero wrap" id="top">
+  <div class="hero-in">
+  <h1 class="hero-t">المنطق ونظرية الأعداد <em>Logic</em><span class="en-sub">Propositions · truth tables · equivalence · induction · divisibility</span></h1>
+  <div class="cta">
+    <a class="btn btn-primary" href="#exam" data-start="exam">ابدأ الاختبار</a>
+    <a class="btn btn-ghost" href="#exam" data-start="practice">تدريب سريع</a>
+  </div>
+  <div class="stats">
+    <span class="stat"><b>10</b> كروت شرح</span>
+    <span class="stat"><b>39</b> سؤال محلول</span>
+    <span class="stat"><b>5</b> مجموعات من الكتاب</span>
+    <span class="stat accent"><b>الفصلان</b> منطق + أعداد</span>
+  </div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+  <svg viewBox="0 0 340 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#e2ded4" stroke-width="1"><path d="M20 40h300"/><path d="M20 115h300"/><path d="M20 190h300"/><path d="M60 20v190"/><path d="M170 20v190"/><path d="M280 20v190"/></g>
+    <g stroke="#0f5f52" stroke-width="2.4" stroke-linecap="round">
+      <path d="M60 40h220"/><path d="M60 115h220"/><path d="M60 190h220"/>
+    </g>
+    <g fill="#0f5f52">
+      <circle cx="60" cy="40" r="4"/><circle cx="170" cy="40" r="4"/><circle cx="280" cy="40" r="4"/>
+      <circle cx="60" cy="115" r="4"/><circle cx="170" cy="115" r="4"/><circle cx="280" cy="115" r="4"/>
+      <circle cx="60" cy="190" r="4"/><circle cx="170" cy="190" r="4"/><circle cx="280" cy="190" r="4"/>
+    </g>
+    <g stroke="#a9803a" stroke-width="1.6" fill="none" stroke-dasharray="5 5">
+      <path d="M60 40 L280 190"/><path d="M280 40 L60 190"/>
+    </g>
+    <g font-family="ui-monospace,monospace" font-size="11" fill="#555b61">
+      <text x="288" y="34">T</text><text x="288" y="110">T</text><text x="288" y="185">T</text>
+      <text x="30" y="34">F</text><text x="30" y="110">F</text><text x="30" y="185">F</text>
+    </g>
+  </svg>
+  </div>
+</header>
+
+<section class="sec wrap reveal" id="videos">
+  <div class="sec-head"><span class="num">01</span><h2><span class="t-ar">فيديوهات الشرح</span><span class="t-en">Video lessons</span></h2></div>
+  <p class="lead"><span class="t-ar">فيديوهان كاملان بالصوت: كل جزء معروض على صفحته من الكتاب، والمصطلحات الإنجليزي بالذهبي، والشرح بالعامية المصرية. دوس على الصورة يشتغل.</span><span class="t-en">Two full videos with sound: each part shown on its own page from the book, the English terms in gold, the explanation in Egyptian Arabic. Tap the picture to play.</span></p>
+  <div class="vids" id="vidGrid">
+    <article class="vid feature">
+      <div class="slot" data-video="logic-part1.mp4" data-poster="logic-part1.jpg">
+        <img class="poster" src="logic-part1.jpg" alt="" loading="lazy" width="540" height="960">
+        <button class="playbig" type="button" aria-label="شغّل فيديو المنطق"><span class="tri"></span></button>
+        <span class="dur">4:57</span>
+      </div>
+      <div class="vmeta">
+        <div class="cap"><span class="n">1</span><span><b><span class="t-ar">المنطق: من القضية لحد الاستدلال</span><span class="t-en">Logic: from propositions to valid arguments</span></b><span><span class="t-ar">12 جزء على صفحات الكتاب ص 5-25</span><span class="t-en">12 parts on book pages 5-25</span></span></span></div>
+        <a class="openv" href="logic-part1.mp4" target="_blank" rel="noopener"><span class="t-ar">فتح الفيديو</span><span class="t-en">Open the video</span></a>
+      </div>
+    </article>
+    <article class="vid feature">
+      <div class="slot" data-video="logic-part2-integers.mp4" data-poster="logic-part2-integers.jpg">
+        <img class="poster" src="logic-part2-integers.jpg" alt="" loading="lazy" width="540" height="960">
+        <button class="playbig" type="button" aria-label="شغّل فيديو الأعداد الصحيحة"><span class="tri"></span></button>
+        <span class="dur">4:42</span>
+      </div>
+      <div class="vmeta">
+        <div class="cap"><span class="n">2</span><span><b><span class="t-ar">الأعداد الصحيحة: من العمليات لخوارزمية القسمة</span><span class="t-en">Integers: from the operations to the division algorithm</span></b><span><span class="t-ar">12 جزء على صفحات الكتاب ص 2-21</span><span class="t-en">12 parts on book pages 2-21</span></span></span></div>
+        <a class="openv" href="logic-part2-integers.mp4" target="_blank" rel="noopener"><span class="t-ar">فتح الفيديو</span><span class="t-en">Open the video</span></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec wrap reveal" id="chapters">
+  <div class="sec-head"><span class="num">02</span><h2><span class="t-ar">شرح المنهج</span><span class="t-en">Chapter breakdown</span></h2></div>
+  <p class="lead"><span class="t-ar">10 كروت: الفكرة، القوانين، مثال محلول، المصطلحات — من منطق ص1 إلى أعداد ص21.</span><span class="t-en">10 cards: the idea, the laws, a worked example, the terms — logic p.1 to integers p.21.</span></p>
+  <div class="chapters"><details class="ch"><summary><span class="n">1</span><span class="t">القضايا والقيم المنطقية <span class="en">Propositions and truth values · ص 1-7</span></span><span class="car">▾</span></summary><div class="body"><p class="idea"><span class="t-ar">القضية جملة خبرية تكون صحيحة أو خاطئة، وليس الاثنين معًا. الأمر والنهي والتعجب ليست قضايا.</span><span class="t-en">A proposition is a declarative statement that is either true or false, not both at once. Commands, requests and exclamations are not propositions.</span></p><h3><span class="t-ar">التعريف</span><span class="t-en">Definition</span></h3><ul class="laws"><li><span class="ltxt">Proposition: declarative statement, either true (T) or false (F), not both.</span><span class="f">p ∈ {T, F}</span></li><li><span class="ltxt">Examples of propositions: 3+2=4 · 6<24 · This rose is white.</span><span class="f">p : 3 + 2 = 4</span></li><li><span class="ltxt">Not propositions: Keep off the grass · Long live the queen! · Do not say that.</span><span class="f">—</span></li></ul><h3><span class="t-ar">المصطلحات</span><span class="t-en">Terms</span></h3><ul class="terms"><li><b>proposition</b> <span class="gl">قضية</span></li><li><b>truth value</b> <span class="gl">قيمة منطقية</span></li><li><b>declarative</b> <span class="gl">خبرية</span></li><li><b>compound proposition</b> <span class="gl">قضية مركبة</span></li></ul><p class="warn"><span class="t-ar">القضية الواحدة لها قيمة واحدة فقط في أي لحظة: لا تكون صحيحة وخاطئة معًا.</span><span class="t-en">One proposition has exactly one truth value at a time: it cannot be both true and false.</span></p></div></details><details class="ch"><summary><span class="n">2</span><span class="t">الروابط المنطقية <span class="en">Logical connectives · ص 2-7</span></span><span class="car">▾</span></summary><div class="body"><p class="idea"><span class="t-ar">خمس روابط تبني القضايا المركبة: النفي، العطف، الفصل، الفصل المانع، الشرط، والتكافؤ.</span><span class="t-en">Five connectives build compound propositions: negation, conjunction, disjunction, exclusive disjunction, conditional and biconditional.</span></p><h3><span class="t-ar">الروابط وجداولها</span><span class="t-en">Connectives and their tables</span></h3><ul class="laws"><li><span class="ltxt">Negation ¬p: opposite truth value.</span><span class="f">¬p — T when p is F, F when p is T</span></li><li><span class="ltxt">Conjunction p ∧ q: true only when both are true.</span><span class="f">p ∧ q — T F F F</span></li><li><span class="ltxt">Disjunction p ∨ q: false only when both are false.</span><span class="f">p ∨ q — T T T F</span></li><li><span class="ltxt">Exclusive disjunction p ⊻ q: true when exactly one is true (the book writes it with an underlined ∨).</span><span class="f">p ⊻ q — F T T F</span></li><li><span class="ltxt">Conditional p → q: false only when p is true and q is false.</span><span class="f">p → q — T F T T</span></li><li><span class="ltxt">Biconditional p ↔ q: true when both sides agree.</span><span class="f">p ↔ q — T F F T</span></li></ul><h3><span class="t-ar">المصطلحات</span><span class="t-en">Terms</span></h3><ul class="terms"><li><b>negation</b> <span class="gl">النفي</span></li><li><b>conjunction</b> <span class="gl">العطف</span></li><li><b>disjunction</b> <span class="gl">الفصل</span></li><li><b>exclusive disjunction</b> <span class="gl">الفصل المانع</span></li><li><b>conditional</b> <span class="gl">الشرط</span></li><li><b>biconditional</b> <span class="gl">التكافؤ</span></li><li><b>antecedent</b> <span class="gl">المقدَّم</span></li><li><b>consequent</b> <span class="gl">التالي</span></li><li><b>sufficient condition</b> <span class="gl">شرط كافٍ</span></li><li><b>necessary condition</b> <span class="gl">شرط لازم</span></li></ul><div class="ex"><div class="ex-h"><span class="ex-t"><span class="t-ar">مثال محلول</span><span class="t-en">Worked example</span></span><span class="ex-p">ص 7</span></div><p class="ex-q ltr">p: Math is generous, q: Spiders hate algebra. Write p → ¬q in words.</p><ul class="ex-s"><li dir="ltr">¬q = "Spiders do not hate algebra".</li><li dir="ltr">p → ¬q = "If math is generous then spiders do not hate algebra".</li><li dir="ltr">The book prints this reading for its own example on p.7.</li></ul></div><p class="warn"><span class="t-ar">في p → q: p شرط كافٍ و q شرط لازم. الشرط يُقرأ أيضًا "p only if q" و "q whenever p".</span><span class="t-en">In p → q, p is sufficient for q and q is necessary for p. It also reads "p only if q" and "q whenever p".</span></p></div></details><details class="ch"><summary><span class="n">3</span><span class="t">جداول الحقيقة: التوتولوجي والتناقض <span class="en">Truth tables, tautology and contradiction · ص 8-13</span></span><span class="car">▾</span></summary><div class="body"><p class="idea"><span class="t-ar">جدول الحقيقة يحسب القضية المركبة في كل الحالات. لو كانت صحيحة دائمًا فهي توتولوجي، ولو خاطئة دائمًا فهي تناقض.</span><span class="t-en">A truth table computes a compound proposition in every case. Always true means a tautology (t), always false a contradiction (f).</span></p><h3><span class="t-ar">الخطوات</span><span class="t-en">How to build one</span></h3><ul class="laws"><li><span class="ltxt">One column per simple proposition, then one per bracket, innermost first, then the main connective.</span><span class="f">2ⁿ rows for n propositions</span></li><li><span class="ltxt">Tautology (t): true for every assignment of truth values.</span><span class="f">p ∨ ¬p</span></li><li><span class="ltxt">Contradiction (f): false for every assignment.</span><span class="f">p ∧ ¬p</span></li><li><span class="ltxt">Neither: the column mixes T and F (a contingency).</span><span class="f">p → q</span></li></ul><div class="ex"><div class="ex-h"><span class="ex-t"><span class="t-ar">مثال محلول</span><span class="t-en">Worked example</span></span><span class="ex-p">ص 13</span></div><p class="ex-q ltr">Show that p ∨ ¬p is a tautology.</p><ul class="ex-s"><li dir="ltr">Rows: p = T gives T ∨ F = T; p = F gives F ∨ T = T.</li><li dir="ltr">The column is T T, true on every row.</li><li dir="ltr">So p ∨ ¬p is a tautology.</li></ul></div><div class="ex"><div class="ex-h"><span class="ex-t"><span class="t-ar">مثال محلول</span><span class="t-en">Worked example</span></span><span class="ex-p">ص 13</span></div><p class="ex-q ltr">Show that (p ∧ q) ∧ (p ∨ q) is a contradiction.</p><ul class="ex-s"><li dir="ltr">p ∧ q is true only on the row T T.</li><li dir="ltr">On that row (p ∨ q) is T, so its negation is F and the conjunction is F.</li><li dir="ltr">Every other row already has p ∧ q false.</li><li dir="ltr">Column: F F F F, a contradiction.</li></ul></div><h3><span class="t-ar">المصطلحات</span><span class="t-en">Terms</span></h3><ul class="terms"><li><b>truth table</b> <span class="gl">جدول الحقيقة</span></li><li><b>tautology</b> <span class="gl">توتولوجي</span></li><li><b>contradiction</b> <span class="gl">تناقض</span></li><li><b>contingency</b> <span class="gl">قضية ممكنة</span></li></ul></div></details><details class="ch"><summary><span class="n">4</span><span class="t">التكافؤ والاستلزام المنطقي <span class="en">Logical equivalence and implication · ص 14-17</span></span><span class="car">▾</span></summary><div class="body"><p class="idea"><span class="t-ar">قضيتان متكافئتان إذا تساوى عموداهما في كل الحالات. و p يستلزم q إذا كانت q صحيحة كلما كانت p صحيحة.</span><span class="t-en">Two propositions are equivalent when their columns agree on every row. p logically implies q when q is true whenever p is true.</span></p><h3><span class="t-ar">التعريفان</span><span class="t-en">The two definitions</span></h3><ul class="laws"><li><span class="ltxt">Logically equivalent: identical truth values for every assignment.</span><span class="f">p ≡ q  ⟺  p ↔ q is a tautology</span></li><li><span class="ltxt">p logically implies q: whenever p is true, q is true.</span><span class="f">p ⊨ q  ⟺  p → q is a tautology</span></li><li><span class="ltxt">Equivalence is implication both ways; implication alone is weaker.</span><span class="f">p ≡ q  ⟺  p ⊨ q and q ⊨ p</span></li></ul><div class="ex"><div class="ex-h"><span class="ex-t"><span class="t-ar">مثال محلول</span><span class="t-en">Worked example</span></span><span class="ex-p">ص 15</span></div><p class="ex-q ltr">Show that p → (q → r) ≡ (p ∧ q) → r.</p><ul class="ex-s"><li dir="ltr">Build both tables on the same eight rows.</li><li dir="ltr">Both columns are T T T T T T F T.</li><li dir="ltr">Identical columns, so the two propositions are logically equivalent.</li></ul></div><div class="ex"><div class="ex-h"><span class="ex-t"><span class="t-ar">مثال محلول</span><span class="t-en">Worked example</span></span><span class="ex-p">ص 17</span></div><p class="ex-q ltr">Show that (p → q) ∧ q logically implies p.</p><ul class="ex-s"><li dir="ltr">The conjunction (p → q) ∧ q is true only on the row p T, q T.</li><li dir="ltr">On that row p is true as well.</li><li dir="ltr">So p is true whenever the conjunction is true: the implication holds.</li></ul></div><p class="warn"><span class="t-ar">التكافؤ يسمح باستبدال قضية بأخرى في أي مكان؛ الاستلزام لا يسمح بذلك في الاتجاه العكسي.</span><span class="t-en">Equivalence lets you replace one proposition by the other anywhere; implication does not work in reverse.</span></p></div></details><details class="ch"><summary><span class="n">5</span><span class="t">جبر القضايا <span class="en">The algebra of propositions · ص 19-20</span></span><span class="car">▾</span></summary><div class="body"><p class="idea"><span class="t-ar">قوانين ثابتة تختصر أي قضية مركبة بدون جداول حقيقة، ومعها مبدأ الازدواج وقاعدة التعويض.</span><span class="t-en">A fixed set of laws simplifies any compound proposition without truth tables, plus the duality principle and the replacement rule.</span></p><h3><span class="t-ar">القوانين السبعة</span><span class="t-en">The seven groups of laws</span></h3><ul class="laws"><li><span class="ltxt">Idempotent laws.</span><span class="f">p ∧ p ≡ p      p ∨ p ≡ p</span></li><li><span class="ltxt">Commutative laws.</span><span class="f">p ∧ q ≡ q ∧ p      p ∨ q ≡ q ∨ p      p ⊻ q ≡ q ⊻ p</span></li><li><span class="ltxt">Associative laws.</span><span class="f">(p ∧ q) ∧ r ≡ p ∧ (q ∧ r)      (p ∨ q) ∨ r ≡ p ∨ (q ∨ r)      (p ⊻ q) ⊻ r ≡ p ⊻ (q ⊻ r)</span></li><li><span class="ltxt">Distributive laws.</span><span class="f">p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)      p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r)</span></li><li><span class="ltxt">Involution.</span><span class="f">¬¬p ≡ p</span></li><li><span class="ltxt">De Morgan laws.</span><span class="f">¬(p ∨ q) ≡ ¬p ∧ ¬q      ¬(p ∧ q) ≡ ¬p ∨ ¬q</span></li><li><span class="ltxt">Identity and complement laws.</span><span class="f">p ∨ f ≡ p      p ∧ t ≡ p      p ∨ t ≡ t      p ∧ f ≡ f      p ∨ ¬p ≡ t      p ∧ ¬p ≡ f</span></li></ul><h3><span class="t-ar">الازدواج والتعويض</span><span class="t-en">Duality and replacement</span></h3><ul class="laws"><li><span class="ltxt">Dual: swap ∧ with ∨, and t with f.</span><span class="f">dual of (p ∧ q) ∨ p  is  (p ∨ q) ∧ p</span></li><li><span class="ltxt">Duality principle: equivalent propositions have equivalent duals.</span><span class="f">if p ≡ q then dual(p) ≡ dual(q)</span></li><li><span class="ltxt">Replacement rule: replacing a part by an equivalent part keeps the whole proposition equivalent.</span><span class="f">p₁ ≡ p₂  ⟹  ... p₁ ... ≡ ... p₂ ...</span></li></ul><div class="ex"><div class="ex-h"><span class="ex-t"><span class="t-ar">مثال محلول</span><span class="t-en">Worked example</span></span><span class="ex-p">ص 20</span></div><p class="ex-q ltr">Prove that (p ∧ q) ∨ (p ∧ ¬q) ≡ p.</p><ul class="ex-s"><li dir="ltr">De Morgan on the second bracket is not needed here: use distribution instead.</li><li dir="ltr">p ∧ q ∨ p ∧ ¬q = p ∧ (q ∨ ¬q) by the distributive law.</li><li dir="ltr">q ∨ ¬q ≡ t by the complement law.</li><li dir="ltr">p ∧ t ≡ p by the identity law, so the proposition equals p.</li></ul></div><p class="warn"><span class="t-ar">الشرط → ليس تجميعيًا: (p → q) → r لا تساوي p → (q → r).</span><span class="t-en">The conditional is not associative: (p → q) → r is not equivalent to p → (q → r).</span></p></div></details><details class="ch"><summary><span class="n">6</span><span class="t">الشرطيات والاستدلال <span class="en">Conditionals and arguments · ص 21-25</span></span><span class="car">▾</span></summary><div class="body"><p class="idea"><span class="t-ar">من p → q تُشتق ثلاث قضايا: العكس والمعاكس وعكس النقيض. والاستدلال صحيح إذا كان حاصل ضرب المقدمات يستلزم النتيجة.</span><span class="t-en">From p → q come the converse, the inverse and the contrapositive. An argument is valid when the conjunction of its premises implies the conclusion.</span></p><h3><span class="t-ar">الشرط ومشتقاته</span><span class="t-en">The conditional and its relatives</span></h3><ul class="laws"><li><span class="ltxt">Converse of p → q.</span><span class="f">q → p</span></li><li><span class="ltxt">Inverse of p → q.</span><span class="f">¬p → ¬q</span></li><li><span class="ltxt">Contrapositive of p → q.</span><span class="f">¬q → ¬p</span></li><li><span class="ltxt">The conditional is equivalent to its contrapositive only.</span><span class="f">(p → q) ≡ (¬q → ¬p)</span></li><li><span class="ltxt">Converse and inverse are equivalent to each other, not to the original.</span><span class="f">(q → p) ≡ (¬p → ¬q)</span></li></ul><h3><span class="t-ar">اختبار صحة الاستدلال</span><span class="t-en">Testing validity</span></h3><ul class="laws"><li><span class="ltxt">Argument: premises p₁ … pₙ and a conclusion q.</span><span class="f">p₁, p₂, …, pₙ  ∴ q</span></li><li><span class="ltxt">Valid when the conjunction of the premises implies the conclusion.</span><span class="f">(p₁ ∧ … ∧ pₙ) → q is a tautology</span></li><li><span class="ltxt">Modus ponens.</span><span class="f">p → q , p  ∴ q</span></li><li><span class="ltxt">Modus tollens.</span><span class="f">p → q , ¬q  ∴ ¬p</span></li><li><span class="ltxt">Denying the antecedent is a fallacy.</span><span class="f">p → q , ¬p  ∴ ¬q   (invalid)</span></li></ul><div class="ex"><div class="ex-h"><span class="ex-t"><span class="t-ar">مثال محلول</span><span class="t-en">Worked example</span></span><span class="ex-p">ص 22</span></div><p class="ex-q ltr">If you insulted Bob then I will never speak to you again. You insulted Bob. Therefore I will never speak to you again.</p><ul class="ex-s"><li dir="ltr">p: you insulted Bob; q: I will never speak to you again.</li><li dir="ltr">Premises: p → q and p; conclusion q.</li><li dir="ltr">Test (p → q) ∧ p → q: the column is T on every row.</li><li dir="ltr">It is a tautology, so the argument is valid (modus ponens).</li></ul></div><div class="ex"><div class="ex-h"><span class="ex-t"><span class="t-ar">مثال محلول</span><span class="t-en">Worked example</span></span><span class="ex-p">ص 23</span></div><p class="ex-q ltr">If you are a mathematician then you are clever. You are clever and rich. Therefore if you are rich then you are a mathematician.</p><ul class="ex-s"><li dir="ltr">p: mathematician, q: clever, r: rich.</li><li dir="ltr">Premises: p → q and q ∧ r; conclusion r → p.</li><li dir="ltr">The row p F, q T, r T makes both premises true and the conclusion false.</li><li dir="ltr">So [(p → q) ∧ (q ∧ r)] → (r → p) is not a tautology: the argument is invalid.</li></ul></div><p class="warn"><span class="t-ar">الخطأ الشائع: استنتاج ¬q من p → q و ¬p. هذا نفي المقدَّم، وهو استدلال غير صحيح.</span><span class="t-en">The common mistake: concluding ¬q from p → q and ¬p. That is denying the antecedent, and it is invalid.</span></p></div></details><details class="ch"><summary><span class="n">7</span><span class="t">العمليات على الأعداد الصحيحة <span class="en">Algebraic operations with integers · ص 2-5</span></span><span class="car">▾</span></summary><div class="body"><p class="idea"><span class="t-ar">مجموعة الأعداد الصحيحة Z مع الجمع والضرب تحقق خصائص معينة، ومنها تُشتق كل الخصائص الأخرى.</span><span class="t-en">The integers Z with addition and multiplication satisfy a short list of properties, and everything else follows from them.</span></p><h3><span class="t-ar">مجموعات الأعداد</span><span class="t-en">The number sets</span></h3><ul class="laws"><li><span class="ltxt">The integers.</span><span class="f">Z = {…, −3, −2, −1, 0, 1, 2, 3, …}</span></li><li><span class="ltxt">The positive integers (natural numbers).</span><span class="f">N = {1, 2, 3, 4, …}</span></li></ul><h3><span class="t-ar">خصائص العمليتين</span><span class="t-en">Properties of the two operations</span></h3><ul class="laws"><li><span class="ltxt">Commutativity of addition and multiplication.</span><span class="f">a + b = b + a      a · b = b · a</span></li><li><span class="ltxt">Associativity of addition and multiplication.</span><span class="f">(a + b) + c = a + (b + c)      (a · b) · c = a · (b · c)</span></li><li><span class="ltxt">Distributivity of multiplication over addition.</span><span class="f">a · (b + c) = a · b + a · c</span></li><li><span class="ltxt">Identity elements: 0 for addition, 1 for multiplication.</span><span class="f">a + 0 = a      a · 1 = a</span></li><li><span class="ltxt">Additive inverse exists for every integer.</span><span class="f">a + (−a) = 0</span></li><li><span class="ltxt">Only 1 has a multiplicative inverse inside Z.</span><span class="f">1 · 1 = 1</span></li><li><span class="ltxt">Subtraction is defined from the additive inverse; division is not a binary operation on Z.</span><span class="f">a − b = a + (−b)      a/b = c ⟺ a = b · c</span></li></ul><h3><span class="t-ar">المصطلحات</span><span class="t-en">Terms</span></h3><ul class="terms"><li><b>integers</b> <span class="gl">أعداد صحيحة</span></li><li><b>commutative</b> <span class="gl">إبدالية</span></li><li><b>associative</b> <span class="gl">تجميعية</span></li><li><b>distributive</b> <span class="gl">توزيعية</span></li><li><b>identity element</b> <span class="gl">عنصر محايد</span></li><li><b>additive inverse</b> <span class="gl">نظير جمعي</span></li></ul></div></details><details class="ch"><summary><span class="n">8</span><span class="t">الترتيب الجيد ومبدأ الحجرة <span class="en">Well-ordering and the pigeonhole principle · ص 8-11</span></span><span class="car">▾</span></summary><div class="body"><p class="idea"><span class="t-ar">كل مجموعة غير خالية من الأعداد الصحيحة الموجبة لها أصغر عنصر، وهذا هو أساس البرهان بالاستقراء.</span><span class="t-en">Every non-empty set of positive integers has a least element, and that axiom is the key to induction.</span></p><h3><span class="t-ar">المبدأَان</span><span class="t-en">The two principles</span></h3><ul class="laws"><li><span class="ltxt">Well-ordering principle: every non-empty set of positive integers has a least element.</span><span class="f">S ⊆ N, S ≠ ∅  ⟹  ∃ min S</span></li><li><span class="ltxt">The set of all integers is not well ordered (it has no least element).</span><span class="f">Z is not well ordered</span></li><li><span class="ltxt">Pigeonhole principle: if s objects go into k boxes with s > k, some box holds more than one.</span><span class="f">s > k  ⟹  one box has ≥ 2</span></li></ul><div class="ex"><div class="ex-h"><span class="ex-t"><span class="t-ar">مثال محلول</span><span class="t-en">Worked example</span></span><span class="ex-p">ص 10</span></div><p class="ex-q ltr">Prove the pigeonhole principle.</p><ul class="ex-s"><li dir="ltr">Suppose no box contains more than one object.</li><li dir="ltr">Then there are at most k objects in total.</li><li dir="ltr">But s > k objects were placed, a contradiction.</li><li dir="ltr">So at least one box contains more than one object.</li></ul></div><h3><span class="t-ar">المصطلحات</span><span class="t-en">Terms</span></h3><ul class="terms"><li><b>well ordering</b> <span class="gl">ترتيب جيد</span></li><li><b>least element</b> <span class="gl">أصغر عنصر</span></li><li><b>pigeonhole</b> <span class="gl">مبدأ الحجرة</span></li></ul></div></details><details class="ch"><summary><span class="n">9</span><span class="t">الاستقراء الرياضي <span class="en">Mathematical induction · ص 11-14</span></span><span class="car">▾</span></summary><div class="body"><p class="idea"><span class="t-ar">خطوتان تكفيان لبرهنة خاصية على كل الأعداد الموجبة: الأساس، ثم خطوة الانتقال من k إلى k+1.</span><span class="t-en">Two steps prove a property for all positive integers: the base case, then the step from k to k+1.</span></p><h3><span class="t-ar">المبدأان</span><span class="t-en">Weak and strong induction</span></h3><ul class="laws"><li><span class="ltxt">First (weak) principle: if a set of positive integers contains 1 and contains k+1 whenever it contains k, it is all of N.</span><span class="f">1 ∈ S,  k ∈ S ⟹ k+1 ∈ S  ⟹  S = N</span></li><li><span class="ltxt">Second (strong) principle: it is enough that k+1 is in S whenever all of 1, 2, …, k are.</span><span class="f">1..k ∈ S ⟹ k+1 ∈ S  ⟹  S = N</span></li><li><span class="ltxt">Weak induction is proved from well-ordering: take the least element a outside S, then a−1 ∈ S forces a ∈ S.</span><span class="f">a = min(N \ S)  ⟹  contradiction</span></li></ul><div class="ex"><div class="ex-h"><span class="ex-t"><span class="t-ar">مثال محلول</span><span class="t-en">Worked example</span></span><span class="ex-p">ص 12-13</span></div><p class="ex-q ltr">Use induction to show that Σⱼ₌₁ⁿ j = n(n+1)/2 for all n ∈ N.</p><ul class="ex-s"><li dir="ltr">Base n = 1: the sum is 1 and 1·2/2 = 1.</li><li dir="ltr">Suppose Σⱼ₌₁ᵏ j = k(k+1)/2.</li><li dir="ltr">Add the next term: Σⱼ₌₁ᵏ⁺¹ j = k(k+1)/2 + (k+1) = (k+1)(k+2)/2.</li><li dir="ltr">That is the formula for n = k+1, so it holds for all n.</li></ul></div><div class="ex"><div class="ex-h"><span class="ex-t"><span class="t-ar">مثال محلول</span><span class="t-en">Worked example</span></span><span class="ex-p">ص 13-14</span></div><p class="ex-q ltr">Use induction to show that n! ≤ nⁿ for every positive integer n.</p><ul class="ex-s"><li dir="ltr">Base n = 1: 1! = 1 ≤ 1¹ = 1.</li><li dir="ltr">Suppose k! ≤ kᵏ.</li><li dir="ltr">(k+1)! = (k+1)·k! ≤ (k+1)·kᵏ ≤ (k+1)(k+1)ᵏ = (k+1)ᵏ⁺¹.</li><li dir="ltr">So (k+1)! ≤ (k+1)ᵏ⁺¹ and the inequality holds for all n.</li></ul></div></div></details><details class="ch"><summary><span class="n">10</span><span class="t">القسمة وخوارزمية القسمة <span class="en">Divisibility and the division algorithm · ص 14-21</span></span><span class="car">▾</span></summary><div class="body"><p class="idea"><span class="t-ar">a يقسم b إذا كان b = ak. ومن هنا تأتي خوارزمية القسمة بباقٍ، وهي أساس كل حسابات الأعداد الصحيحة.</span><span class="t-en">a divides b when b = ak. That definition leads to the division algorithm with remainder, the base of all integer arithmetic.</span></p><h3><span class="t-ar">التعريف والخصائص</span><span class="t-en">Definition and properties</span></h3><ul class="laws"><li><span class="ltxt">Definition: a divides b when b = ak for some integer k (a ≠ 0).</span><span class="f">a | b  ⟺  ∃k ∈ Z : b = ak</span></li><li><span class="ltxt">A divisor divides every linear combination.</span><span class="f">a | b, a | c  ⟹  a | (xb + yc)</span></li><li><span class="ltxt">Generalization to n terms, proved by induction.</span><span class="f">a | b₁, …, a | bₙ  ⟹  a | Σ kᵢbᵢ</span></li><li><span class="ltxt">If a divides b then it divides every multiple of b.</span><span class="f">a | b  ⟹  a | bc</span></li><li><span class="ltxt">Transitivity.</span><span class="f">a | b, b | c  ⟹  a | c</span></li><li><span class="ltxt">Positive divisors are smaller: if a, b > 0 and a | b then a ≤ b.</span><span class="f">a | b  ⟹  |a| ≤ |b|</span></li><li><span class="ltxt">Mutual divisibility means equality up to sign.</span><span class="f">a | b, b | a  ⟹  a = ±b</span></li></ul><h3><span class="t-ar">خوارزمية القسمة</span><span class="t-en">The division algorithm</span></h3><ul class="laws"><li><span class="ltxt">For a > 0 there are unique q and r with 0 ≤ r < a.</span><span class="f">b = aq + r,  0 ≤ r < a</span></li><li><span class="ltxt">With a negative divisor, use |a|.</span><span class="f">b = aq + r,  0 ≤ r < |a|</span></li><li><span class="ltxt">q is the quotient and r the remainder.</span><span class="f">71 = 6·11 + 5  ⟹  q = 11, r = 5</span></li></ul><div class="ex"><div class="ex-h"><span class="ex-t"><span class="t-ar">مثال محلول</span><span class="t-en">Worked example</span></span><span class="ex-p">ص 21</span></div><p class="ex-q ltr">Prove that every odd number is 4k+1 or 4k+3, and every even number is 4k or 4k+2.</p><ul class="ex-s"><li dir="ltr">Apply the division algorithm with a = 4: b = 4k + r with 0 ≤ r < 4.</li><li dir="ltr">So r is 0, 1, 2 or 3.</li><li dir="ltr">If b is odd then r is 1 or 3, giving 4k+1 or 4k+3.</li><li dir="ltr">If b is even then r is 0 or 2, giving 4k or 4k+2.</li></ul></div><h3><span class="t-ar">المصطلحات</span><span class="t-en">Terms</span></h3><ul class="terms"><li><b>divisibility</b> <span class="gl">القسمة</span></li><li><b>quotient</b> <span class="gl">خارج القسمة</span></li><li><b>remainder</b> <span class="gl">الباقي</span></li><li><b>linear combination</b> <span class="gl">تركيب خطي</span></li><li><b>integer part</b> <span class="gl">الجزء الصحيح</span></li></ul><p class="warn"><span class="t-ar">الكتاب يرقّم خوارزمية القسمة «Theorem 4» مرة ثانية بعد Theorem 4 الخاص بخصائص القسمة. الرقم مكرر في الأصل، والمعنى واضح من النص.</span><span class="t-en">The book numbers the division algorithm "Theorem 4" a second time, after the Theorem 4 on divisibility properties. The number repeats in the original; the meaning is clear from the text.</span></p></div></details></div>
+</section>
+
+<section class="sec wrap reveal" id="exam">
+  <div class="sec-head"><span class="num">03</span><h2><span class="t-ar">الاختبار</span><span class="t-en">Quiz</span></h2></div>
+  <p class="lead"><span class="t-ar">39 سؤالًا من الكتاب، كل إجابة متحقَّق منها. اختار امتحان أو تدريب.</span><span class="t-en">39 book questions, every answer checked. Pick exam or practice.</span></p>
+  <div class="modes" role="group" aria-label="نوع الجلسة">
+    <button class="mode" type="button" data-mode="exam" aria-pressed="true"><b><span class="t-ar">امتحان</span><span class="t-en">Exam</span></b><span><span class="t-ar">كل الأسئلة بترتيب الكتاب</span><span class="t-en">All questions in the book’s order</span></span></button>
+    <button class="mode" type="button" data-mode="practice" aria-pressed="false"><b><span class="t-ar">تدريب</span><span class="t-en">Practice</span></b><span><span class="t-ar">15 سؤالًا عشوائيًا كل مرة</span><span class="t-en">15 random questions each time</span></span></button>
+  </div>
+  <div class="panel" id="panel">
+    <div id="setup">
+      <p class="hint" id="setupHint"><span class="t-ar">امتحان: كل الأسئلة الـ39 بترتيب الكتاب، والاختيارات ثابتة كما في الكتاب.</span><span class="t-en">Exam: all 39 questions in the book’s order, with the choices fixed as printed.</span></p>
+      <div class="actions" style="margin-top:14px">
+        <button class="btn btn-primary btn-block" type="button" id="startBtn">ابدأ</button>
+      </div>
+    </div>
+    <div id="runner" hidden>
+      <div class="qtop"><span class="chip" id="chChip"></span><span id="typeChip"></span><span class="count" id="counter" dir="ltr"></span></div>
+      <div class="pbar"><i id="pbar"></i></div>
+      <p class="qtext ltr" id="qtext"></p>
+      <div class="opts" id="opts"></div>
+      <div id="fb"></div>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" id="nextBtn" disabled>التالي</button>
+      </div>
+    </div>
+    <div id="done" hidden></div>
+  </div>
+</section>
+
+<section class="sec wrap reveal" id="qs">
+  <div class="sec-head"><span class="num">04</span><h2><span class="t-ar">الأسئلة والحلول</span><span class="t-en">Questions and solutions</span></h2></div>
+  <p class="lead"><span class="t-ar">39 سؤالًا محلولًا خطوة بخطوة. دوس على أي سؤال يفتح الحل.</span><span class="t-en">39 questions solved step by step. Tap any one to open its solution.</span></p>
+  <details class="ch" open><summary><span class="n">A</span><span class="t">أسئلة الكتاب ص 11-12 <span class="en">Book problems p.11-12 · writing in words and truth tables</span></span><span class="car">▾</span></summary><div class="body"><ol class="qs"><li><button class="qbtn" type="button"><span class="idx">1</span><span class="qtx"><b class="ltr">p: Max is sulking. q: Today is my birthday. Write in words: p ∧ q</b><span class="pref"><bdi>تحويل من الرموز إلى الكلام</bdi> · <bdi dir="ltr">p.11 · Problems 1</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>∧ joins two propositions with "and".</li><li>p ∧ q is true only when p and q are both true.</li><li>In words: "Max is sulking and today is my birthday."</li></ol><p class="qans"><b>Answer</b> Max is sulking and today is my birthday.</p></div></li><li><button class="qbtn" type="button"><span class="idx">2</span><span class="qtx"><b class="ltr">p: Max is sulking. q: Today is my birthday. Write in words: p ∨ q</b><span class="pref"><bdi>تحويل من الرموز إلى الكلام</bdi> · <bdi dir="ltr">p.11 · Problems 1</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>∨ is false only when both parts are false.</li><li>So it reads "p or q (or both)".</li><li>In words: "Max is sulking or today is my birthday."</li></ol><p class="qans"><b>Answer</b> Max is sulking or today is my birthday.</p></div></li><li><button class="qbtn" type="button"><span class="idx">3</span><span class="qtx"><b class="ltr">p: Max is sulking. q: Today is my birthday. Write in words: p ⇒ q</b><span class="pref"><bdi>تحويل من الرموز إلى الكلام</bdi> · <bdi dir="ltr">p.11 · Problems 1</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>⇒ is the conditional connective.</li><li>p is the antecedent and q is the consequent.</li><li>In words: "If Max is sulking, then today is my birthday."</li></ol><p class="qans"><b>Answer</b> If Max is sulking then today is my birthday.</p></div></li><li><button class="qbtn" type="button"><span class="idx">4</span><span class="qtx"><b class="ltr">p: Max is sulking. q: Today is my birthday. Write in words: q ↔ p</b><span class="pref"><bdi>تحويل من الرموز إلى الكلام</bdi> · <bdi dir="ltr">p.11 · Problems 1</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>↔ says the two sides have the same truth value.</li><li>It reads "... if and only if ...".</li><li>In words: "Today is my birthday if and only if Max is sulking."</li></ol><p class="qans"><b>Answer</b> Today is my birthday if and only if Max is sulking.</p></div></li><li><button class="qbtn" type="button"><span class="idx">5</span><span class="qtx"><b class="ltr">p: Mary laughs, q: Sally cries, r: Jo shouts. Write in words: p → (q ⊻ r)</b><span class="pref"><bdi>تحويل من الرموز إلى الكلام</bdi> · <bdi dir="ltr">p.11-12 · Problems 2</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>The book prints an underlined ∨ here: that is the exclusive disjunction, true when exactly one part is true.</li><li>So (q ⊻ r) = "Sally cries or Jo shouts, but not both".</li><li>p → that gives: "If Mary laughs, then Sally cries or Jo shouts, but not both."</li><li>His own sheet wrote the same reading ("but not both").</li></ol><p class="qans"><b>Answer</b> If Mary laughs, then Sally cries or Jo shouts, but not both.</p></div></li><li><button class="qbtn" type="button"><span class="idx">6</span><span class="qtx"><b class="ltr">p: Mary laughs, q: Sally cries, r: Jo shouts. Write in words: (p → ¬q) ∧ (r ⇒ q)</b><span class="pref"><bdi>تحويل من الرموز إلى الكلام</bdi> · <bdi dir="ltr">p.11-12 · Problems 2</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>First bracket: p → ¬q = "If Mary laughs, then Sally does not cry."</li><li>Second bracket: r ⇒ q = "If Jo shouts, then Sally cries."</li><li>The main connective is ∧, so the two sentences are joined with "and".</li></ol><p class="qans"><b>Answer</b> If Mary laughs then Sally does not cry, and if Jo shouts then Sally cries.</p></div></li><li><button class="qbtn" type="button"><span class="idx">7</span><span class="qtx"><b class="ltr">p: Mary laughs, q: Sally cries, r: Jo shouts. Write in words: (r ∧ q) ↔ p</b><span class="pref"><bdi>تحويل من الرموز إلى الكلام</bdi> · <bdi dir="ltr">p.11-12 · Problems 2</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>r ∧ q = "Jo shouts and Sally cries".</li><li>The main connective ↔ adds "... if and only if ...".</li><li>In words: "Jo shouts and Sally cries if and only if Mary laughs."</li></ol><p class="qans"><b>Answer</b> Jo shouts and Sally cries if and only if Mary laughs.</p></div></li><li><button class="qbtn" type="button"><span class="idx">8</span><span class="qtx"><b class="ltr">p: Mary laughs, q: Sally cries, r: Jo shouts. Write in words: p ∨ (¬q ∨ ¬r)</b><span class="pref"><bdi>تحويل من الرموز إلى الكلام</bdi> · <bdi dir="ltr">p.11-12 · Problems 2</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>¬q = "Sally does not cry"; ¬r = "Jo does not shout".</li><li>The inner bracket is an inclusive or of those two.</li><li>The outer ∨ adds p to the same list of alternatives.</li></ol><p class="qans"><b>Answer</b> Mary laughs, or Sally does not cry, or Jo does not shout.</p></div></li><li><button class="qbtn" type="button"><span class="idx">9</span><span class="qtx"><b class="ltr">p: Mary laughs, q: Sally cries, r: Jo shouts. Write in words: (p ∨ r) → ¬q</b><span class="pref"><bdi>تحويل من الرموز إلى الكلام</bdi> · <bdi dir="ltr">p.11-12 · Problems 2</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>p ∨ r = "Mary laughs or Jo shouts" is the antecedent.</li><li>¬q = "Sally does not cry" is the consequent.</li><li>In words: "If Mary laughs or Jo shouts, then Sally does not cry."</li></ol><p class="qans"><b>Answer</b> If Mary laughs or Jo shouts, then Sally does not cry.</p></div></li><li><button class="qbtn" type="button"><span class="idx">10</span><span class="qtx"><b class="ltr">Construct the truth table of (p ∧ q) ⇒ ¬r. Which column is its last one (rows TTT, TTF, TFT, TFF, FTT, FTF, FFT, FFF)?</b><span class="pref"><bdi>جدول الحقيقة</bdi> · <bdi dir="ltr">p.12 · Problems 3</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>The antecedent p ∧ q is true only on the rows T T T and T T F.</li><li>On T T T the consequent ¬r is false, so the conditional is false there.</li><li>On the other seven rows the conditional is true.</li><li>Column: F T T T T T T T</li></ol><p class="qans"><b>Answer</b> FTTTTTTT</p></div></li><li><button class="qbtn" type="button"><span class="idx">11</span><span class="qtx"><b class="ltr">Construct the truth table of (p ⊻ r) ∧ ¬q. Which column is its last one (rows TTT, TTF, TFT, TFF, FTT, FTF, FFT, FFF)?</b><span class="pref"><bdi>جدول الحقيقة</bdi> · <bdi dir="ltr">p.12 · Problems 3</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>The book prints the underlined ∨, so this is the exclusive disjunction of p and r.</li><li>p ⊻ r is true on T F, F T (reading p, r), false when they agree.</li><li>∧ ¬q removes every row with q true.</li><li>Column: F F F T F F T F</li></ol><p class="qans"><b>Answer</b> FFFTFFTF</p></div></li><li><button class="qbtn" type="button"><span class="idx">12</span><span class="qtx"><b class="ltr">Construct the truth table of p ∧ (¬q ∨ r). Which column is its last one (rows TTT, TTF, TFT, TFF, FTT, FTF, FFT, FFF)?</b><span class="pref"><bdi>جدول الحقيقة</bdi> · <bdi dir="ltr">p.12 · Problems 3</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>A conjunction with p is false on every row where p is false.</li><li>On the rows with p true, check ¬q ∨ r: false only when q is true and r is false.</li><li>That single row is T F T, so it is the only F among the first four.</li><li>Column: T F T T F F F F</li></ol><p class="qans"><b>Answer</b> TFTTFFFF</p></div></li><li><button class="qbtn" type="button"><span class="idx">13</span><span class="qtx"><b class="ltr">Construct the truth table of ¬(p ∨ q) ↔ (r ∨ p). Which column is its last one (rows TTT, TTF, TFT, TFF, FTT, FTF, FFT, FFF)?</b><span class="pref"><bdi>جدول الحقيقة</bdi> · <bdi dir="ltr">p.12 · Problems 3</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>¬(p ∨ q) is true only when p and q are both false, i.e. the last two rows.</li><li>On those rows compare with r ∨ p: F F T gives T ≠ F, F F F gives F = F.</li><li>So the biconditional is true on the very last row only.</li><li>Column: F F F F F F T F</li></ol><p class="qans"><b>Answer</b> FFFFFFTF</p></div></li><li><button class="qbtn" type="button"><span class="idx">14</span><span class="qtx"><b class="ltr">Construct the truth table of p ⇒ (¬q ∨ ¬r). Which column is its last one (rows TTT, TTF, TFT, TFF, FTT, FTF, FFT, FFF)?</b><span class="pref"><bdi>جدول الحقيقة</bdi> · <bdi dir="ltr">p.12 · Problems 3</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>The conditional is false only when the antecedent is true and the consequent is false.</li><li>¬q ∨ ¬r is false only when q and r are both true.</li><li>So the whole proposition is false on the single row T T T.</li><li>Column: F T T T T T T T</li></ol><p class="qans"><b>Answer</b> FTTTTTTT</p></div></li></ol></div></details><details class="ch" open><summary><span class="n">B</span><span class="t">أسئلة الكتاب ص 14 <span class="en">Book problems p.14 · tautology, contradiction or neither</span></span><span class="car">▾</span></summary><div class="body"><ol class="qs"><li><button class="qbtn" type="button"><span class="idx">1</span><span class="qtx"><b class="ltr">Is p → (p ∨ q) a tautology, a contradiction, or neither?</b><span class="pref"><bdi>Tautology / Contradiction</bdi> · <bdi dir="ltr">p.14 · Problems 1-9</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>If p is true the consequent p ∨ q is true, so the conditional is true.</li><li>If p is false the conditional is true because its antecedent is false.</li><li>Column: T T T T, so it is a tautology.</li><li>Truth-table column: TTTT</li><li>Answer: Tautology.</li></ol><p class="qans"><b>Answer</b> Tautology</p></div></li><li><button class="qbtn" type="button"><span class="idx">2</span><span class="qtx"><b class="ltr">Is (p → q) ∧ (¬p ∨ q) a tautology, a contradiction, or neither?</b><span class="pref"><bdi>Tautology / Contradiction</bdi> · <bdi dir="ltr">p.14 · Problems 1-9</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>p → q has column T F T T.</li><li>¬p ∨ q has the same column, so the conjunction repeats one proposition.</li><li>T F T T mixes T and F, so it is neither a tautology nor a contradiction.</li><li>Truth-table column: TFTT</li><li>Answer: Neither.</li></ol><p class="qans"><b>Answer</b> Neither</p></div></li><li><button class="qbtn" type="button"><span class="idx">3</span><span class="qtx"><b class="ltr">Is (p ∨ q) ↔ (q ∨ p) a tautology, a contradiction, or neither?</b><span class="pref"><bdi>Tautology / Contradiction</bdi> · <bdi dir="ltr">p.14 · Problems 1-9</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>∨ is commutative: p ∨ q and q ∨ p have the same column.</li><li>A biconditional between equal columns is true on every row.</li><li>Column: T T T T, so it is a tautology.</li><li>Truth-table column: TTTT</li><li>Answer: Tautology.</li></ol><p class="qans"><b>Answer</b> Tautology</p></div></li><li><button class="qbtn" type="button"><span class="idx">4</span><span class="qtx"><b class="ltr">Is (p ∧ q) → p a tautology, a contradiction, or neither?</b><span class="pref"><bdi>Tautology / Contradiction</bdi> · <bdi dir="ltr">p.14 · Problems 1-9</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>The only way to falsify a conditional is a true antecedent with a false consequent.</li><li>A true antecedent means p ∧ q is true, which already forces p true.</li><li>So no row falsifies it: column T T T T, a tautology.</li><li>Truth-table column: TTTT</li><li>Answer: Tautology.</li></ol><p class="qans"><b>Answer</b> Tautology</p></div></li><li><button class="qbtn" type="button"><span class="idx">5</span><span class="qtx"><b class="ltr">Is (p ∧ q) ∧ ¬(p ∨ q) a tautology, a contradiction, or neither?</b><span class="pref"><bdi>Tautology / Contradiction</bdi> · <bdi dir="ltr">p.14 · Problems 1-9</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>For the conjunction to be true both parts must be true.</li><li>p ∧ q true forces p ∨ q true, so its negation is false.</li><li>No row satisfies both: column F F F F, a contradiction.</li><li>Truth-table column: FFFF</li><li>Answer: Contradiction.</li></ol><p class="qans"><b>Answer</b> Contradiction</p></div></li><li><button class="qbtn" type="button"><span class="idx">6</span><span class="qtx"><b class="ltr">Is (p → q) → (p ∧ q) a tautology, a contradiction, or neither?</b><span class="pref"><bdi>Tautology / Contradiction</bdi> · <bdi dir="ltr">p.14 · Problems 1-9</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>Evaluate the antecedent p → q: T F T T.</li><li>Evaluate the consequent p ∧ q: T F F F.</li><li>The conditional fails only where the antecedent is true and the consequent false: the row T F.</li><li>Column: T F T T, mixed, so neither.</li><li>Truth-table column: TTFF</li><li>Answer: Neither.</li></ol><p class="qans"><b>Answer</b> Neither</p></div></li><li><button class="qbtn" type="button"><span class="idx">7</span><span class="qtx"><b class="ltr">Is (p ∧ q) ∧ (p ∨ ¬q) a tautology, a contradiction, or neither?</b><span class="pref"><bdi>Tautology / Contradiction</bdi> · <bdi dir="ltr">p.14 · Problems 1-9</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>The first factor forces p and q true.</li><li>On that row p ∨ ¬q is true as well, so the conjunction is true there.</li><li>Every other row has a false first factor.</li><li>Column: T F F F, so neither.</li><li>Truth-table column: TFFF</li><li>Answer: Neither.</li></ol><p class="qans"><b>Answer</b> Neither</p></div></li><li><button class="qbtn" type="button"><span class="idx">8</span><span class="qtx"><b class="ltr">Is (p → ¬q) ∨ (¬r → p) a tautology, a contradiction, or neither?</b><span class="pref"><bdi>Tautology / Contradiction</bdi> · <bdi dir="ltr">p.14 · Problems 1-9</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>¬r → p ≡ r ∨ p, which is true on every row with p true.</li><li>p → ¬q is true on every row with p false (antecedent false).</li><li>Every row has p true or p false, so one of the two disjuncts always holds.</li><li>Column: T on all eight rows, a tautology.</li><li>Truth-table column: TTTTTTTT</li><li>Answer: Tautology.</li></ol><p class="qans"><b>Answer</b> Tautology</p></div></li><li><button class="qbtn" type="button"><span class="idx">9</span><span class="qtx"><b class="ltr">Is [(p ∨ q) → ¬r] ⊻ (¬p ∨ ¬q) a tautology, a contradiction, or neither?</b><span class="pref"><bdi>Tautology / Contradiction</bdi> · <bdi dir="ltr">p.14 · Problems 1-9</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>First bracket: (p ∨ q) → ¬r is false only when p ∨ q is true and r is true.</li><li>Second bracket: ¬p ∨ ¬q is false only when p and q are both true.</li><li>Comparing the two columns, they agree on several rows and differ on others.</li><li>Mixed column, so neither a tautology nor a contradiction.</li><li>Truth-table column: FTTFTFFF</li><li>Answer: Neither.</li></ol><p class="qans"><b>Answer</b> Neither</p></div></li></ol></div></details><details class="ch" open><summary><span class="n">C</span><span class="t">أسئلة الكتاب ص 18 <span class="en">Book problems p.18 · equivalence and implication</span></span><span class="car">▾</span></summary><div class="body"><ol class="qs"><li><button class="qbtn" type="button"><span class="idx">1</span><span class="qtx"><b class="ltr">Which proposition is logically equivalent to p → q?</b><span class="pref"><bdi>التكافؤ والاستلزام</bdi> · <bdi dir="ltr">p.18 · Problems 1-7</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>p → q is false only on the row p true, q false: column T F T T.</li><li>¬p ∨ q is false only where ¬p is false and q is false, the same row.</li><li>Both columns are T F T T, so the two propositions are equivalent.</li><li>This is the implication law, the workhorse of the algebra of propositions.</li></ol><p class="qans"><b>Answer</b> ¬p ∨ q</p></div></li><li><button class="qbtn" type="button"><span class="idx">2</span><span class="qtx"><b class="ltr">Which proposition is logically equivalent to ¬(p ∧ q)?</b><span class="pref"><bdi>التكافؤ والاستلزام</bdi> · <bdi dir="ltr">p.18 · Problems 1-7</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>¬(p ∧ q) is true unless p and q are both true: column F T T T.</li><li>¬p ∨ ¬q is true unless p and q are both true: the same column.</li><li>The columns agree, so this is the first De Morgan law.</li><li>The book prints the ∨ here with its exclusive-disjunction underline. Read as inclusive or the law is correct; read as exclusive it would fail on the row F F, so the intended connective is inclusive.</li></ol><p class="qans"><b>Answer</b> ¬p ∨ ¬q</p></div></li><li><button class="qbtn" type="button"><span class="idx">3</span><span class="qtx"><b class="ltr">Which proposition is logically implied by p?</b><span class="pref"><bdi>التكافؤ والاستلزام</bdi> · <bdi dir="ltr">p.18 · Problems 1-7</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>p ⊨ (q → p) means: on every row where p is true, q → p must also be true.</li><li>Take a row with p true. If q is true then q → p is true; if q is false then q → p is true because its antecedent is false.</li><li>So q → p is true on every row where p is true, and p logically implies it.</li><li>p → q fails on the row p true, q false, and q and ¬q are not implied at all.</li></ol><p class="qans"><b>Answer</b> q → p</p></div></li><li><button class="qbtn" type="button"><span class="idx">4</span><span class="qtx"><b class="ltr">Which proposition is logically implied by ¬q → ¬p?</b><span class="pref"><bdi>التكافؤ والاستلزام</bdi> · <bdi dir="ltr">p.18 · Problems 1-7</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>¬q → ¬p is the contrapositive of p → q.</li><li>Expand it: ¬q → ¬p ≡ q ∨ ¬p ≡ ¬p ∨ q ≡ p → q.</li><li>So the two are in fact equivalent, and equivalence is stronger than implication.</li><li>Each of the other options fails on a row where ¬q → ¬p is true, so none of them is implied.</li></ol><p class="qans"><b>Answer</b> p → q</p></div></li><li><button class="qbtn" type="button"><span class="idx">5</span><span class="qtx"><b class="ltr">Which proposition is logically equivalent to p ⊻ q?</b><span class="pref"><bdi>التكافؤ والاستلزام</bdi> · <bdi dir="ltr">p.18 · Problems 1-7</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>p ⊻ q is true when exactly one of p, q is true: column F T T F.</li><li>p ↔ q is true when they agree: column T F F T.</li><li>Negating it flips to F T T F, the column of p ⊻ q.</li><li>So p ⊻ q ≡ ¬(p ↔ q), which also equals (p ∧ ¬q) ∨ (¬p ∧ q).</li></ol><p class="qans"><b>Answer</b> ¬(p ↔ q)</p></div></li><li><button class="qbtn" type="button"><span class="idx">6</span><span class="qtx"><b class="ltr">The book prints (p → q) ≡ ¬(p ∧ q). Which statement is the true equivalence?</b><span class="pref"><bdi>التكافؤ والاستلزام</bdi> · <bdi dir="ltr">p.18 · Problems 1-7</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>p → q has column T F T T.</li><li>¬(p ∧ q) has column F T T T, so the printed line is wrong: it negates the wrong conjunction.</li><li>What p → q denies is p ∧ ¬q, the row where p holds and q fails.</li><li>¬(p ∧ ¬q) has column T F T T, so p → q ≡ ¬(p ∧ ¬q).</li></ol><p class="qans"><b>Answer</b> p → q ≡ ¬(p ∧ ¬q)</p></div></li><li><button class="qbtn" type="button"><span class="idx">7</span><span class="qtx"><b class="ltr">The book prints (p ↔ q) ≡ ¬(p ∧ q) ∧ ¬(p ∧ q). Which statement is the true form of ¬(p ↔ q)?</b><span class="pref"><bdi>التكافؤ والاستلزام</bdi> · <bdi dir="ltr">p.18 · Problems 1-7</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>p ↔ q is true when p and q agree: column T F F T.</li><li>The printed right side repeats the same conjunct twice, so it collapses to ¬(p ∧ q), column F T T T. That is not p ↔ q, so the line is misprinted.</li><li>The negation of the biconditional is true exactly when p and q disagree.</li><li>That is (p ∧ ¬q) ∨ (¬p ∧ q), column F T T F, the exclusive disjunction.</li></ol><p class="qans"><b>Answer</b> ¬(p ↔ q) ≡ (p ∧ ¬q) ∨ (¬p ∧ q)</p></div></li><li><button class="qbtn" type="button"><span class="idx">8</span><span class="qtx"><b class="ltr">The book prints (p ∨ q) ≡ ¬(p ∧ q). Which statement is the true equivalence?</b><span class="pref"><bdi>التكافؤ والاستلزام</bdi> · <bdi dir="ltr">p.18 · Problems 1-7</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>¬(p ∨ q) is true only when p and q are both false: column F F F T.</li><li>¬(p ∧ q) is column F T T T, so the printed equivalence is wrong.</li><li>De Morgan for the disjunction: ¬(p ∨ q) ≡ ¬p ∧ ¬q, column F F F T.</li><li>The dual law ¬(p ∧ q) ≡ ¬p ∨ ¬q is Problem 2 of this set.</li></ol><p class="qans"><b>Answer</b> p ∨ q ≡ ¬(¬p ∧ ¬q)</p></div></li><li><button class="qbtn" type="button"><span class="idx">9</span><span class="qtx"><b class="ltr">The book prints (p ⊻ q) ≡ (p ∧ ¬q) ∨ (¬q ∧ p). Which statement is the true equivalence?</b><span class="pref"><bdi>التكافؤ والاستلزام</bdi> · <bdi dir="ltr">p.18 · Problems 1-7</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>The printed right side repeats the same conjunct, so it collapses to p ∧ ¬q, true on one row only.</li><li>The exclusive disjunction is true on two rows: p true with q false, and q true with p false.</li><li>So the two conjuncts must carry opposite negations: (p ∧ ¬q) ∨ (¬p ∧ q).</li><li>Column check: F T T F on both sides.</li></ol><p class="qans"><b>Answer</b> p ⊻ q ≡ (p ∧ ¬q) ∨ (¬p ∧ q)</p></div></li><li><button class="qbtn" type="button"><span class="idx">10</span><span class="qtx"><b class="ltr">With p|q = NAND, what is p|p equal to?</b><span class="pref"><bdi>التكافؤ والاستلزام</bdi> · <bdi dir="ltr">p.18 · Problems 1-7</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>By definition p|q is false only when p and q are both true: column F T T T.</li><li>Put q = p: p|p is false only when p is true, which is exactly ¬p.</li><li>Column of p|p: F T, the column of ¬p.</li><li>So NAND with equal inputs gives negation.</li></ol><p class="qans"><b>Answer</b> ¬p</p></div></li><li><button class="qbtn" type="button"><span class="idx">11</span><span class="qtx"><b class="ltr">With p|q = NAND, what is (p|q) | (p|q) equal to?</b><span class="pref"><bdi>التكافؤ والاستلزام</bdi> · <bdi dir="ltr">p.18 · Problems 1-7</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>p|q = ¬(p ∧ q), column F T T T.</li><li>Feed that value into both inputs: (p|q)|(p|q) = ¬(¬(p ∧ q) ∧ ¬(p ∧ q)) = ¬¬(p ∧ q).</li><li>Double negation cancels, leaving p ∧ q, column T F F F.</li><li>So NAND alone builds negation and conjunction, and therefore every connective.</li></ol><p class="qans"><b>Answer</b> p ∧ q</p></div></li></ol></div></details><details class="ch" open><summary><span class="n">D</span><span class="t">أسئلة الكتاب ص 25 <span class="en">Book problems p.25 · validity of arguments</span></span><span class="car">▾</span></summary><div class="body"><ol class="qs"><li><button class="qbtn" type="button"><span class="idx">1</span><span class="qtx"><b class="ltr">If you gamble then you are stupid. You are not stupid. Therefore you do not gamble.</b><span class="pref"><bdi>صحة الاستدلال</bdi> · <bdi dir="ltr">p.25 · Problems 1-4</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>Let p = "you gamble", q = "you are stupid".</li><li>Premises: p → q and ¬q.</li><li>The only way p → q can be true with q false is p false.</li><li>So ¬p follows: the argument is valid (modus tollens).</li></ol><p class="qans"><b>Answer</b> Valid</p></div></li><li><button class="qbtn" type="button"><span class="idx">2</span><span class="qtx"><b class="ltr">If I leave college then I will get a job in a bank. I am not leaving college. Therefore I will not get a job in a bank.</b><span class="pref"><bdi>صحة الاستدلال</bdi> · <bdi dir="ltr">p.25 · Problems 1-4</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>Let p = "I leave college", q = "I get a job in a bank".</li><li>Premises: p → q and ¬p.</li><li>p → q is automatically true when p is false, whatever q is.</li><li>So q can still be true: the conclusion does not follow (denying the antecedent).</li></ol><p class="qans"><b>Answer</b> Invalid</p></div></li><li><button class="qbtn" type="button"><span class="idx">3</span><span class="qtx"><b class="ltr">If I graduate in June then I will go on holiday in the summer. In the summer I will get a job or I will go on holiday. I will not go on holiday in the summer. Therefore I will not graduate in June.</b><span class="pref"><bdi>صحة الاستدلال</bdi> · <bdi dir="ltr">p.25 · Problems 1-4</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>Let p = "I graduate in June", h = "I go on holiday in the summer", j = "I get a job".</li><li>Premises: p → h, j ∨ h, ¬h.</li><li>From p → h and ¬h, modus tollens gives ¬p.</li><li>The middle premise is not even needed for the conclusion: the argument is valid.</li></ol><p class="qans"><b>Answer</b> Valid</p></div></li><li><button class="qbtn" type="button"><span class="idx">4</span><span class="qtx"><b class="ltr">I shall be a lawyer or a banker, but not both. If I become a lawyer then I shall never be rich. Therefore I shall be rich only if I become a banker.</b><span class="pref"><bdi>صحة الاستدلال</bdi> · <bdi dir="ltr">p.25 · Problems 1-4</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>Let L = lawyer, B = banker, R = rich.</li><li>Premises: L ⊻ B, and L → ¬R.</li><li>The conclusion "R only if B" is R → B.</li><li>If R is true then L is false (by L → ¬R), and since L ⊻ B forces one of them, B is true. So R → B holds: valid.</li></ol><p class="qans"><b>Answer</b> Valid</p></div></li></ol></div></details><details class="ch" open><summary><span class="n">E</span><span class="t">تمرين ص 39 <span class="en">Exercise p.39 · induction</span></span><span class="car">▾</span></summary><div class="body"><ol class="qs"><li><button class="qbtn" type="button"><span class="idx">1</span><span class="qtx"><b class="ltr">Using mathematical induction, prove the generalization of Theorem 3: if a | b₁, a | b₂, …, a | bₙ then a | (k₁b₁ + k₂b₂ + … + kₙbₙ) for any integers kᵢ.</b><span class="pref"><bdi>الاستقراء الرياضي</bdi> · <bdi dir="ltr">p.39 · Exercise</bdi></span></span><span class="chev">▾</span></button><div class="qpanel" hidden><ol class="qsteps"><li>Base case n = 1: a | b₁ is a hypothesis, and k₁b₁ = b₁ · k₁ is a multiple of b₁, so a | k₁b₁.</li><li>Inductive hypothesis: a | (k₁b₁ + … + kₙbₙ) for some n ≥ 1.</li><li>Inductive step: write S(n+1) = (k₁b₁ + … + kₙbₙ) + kₙ₊₁bₙ₊₁.</li><li>Both parts are multiples of a: the first by the hypothesis, the second because a | bₙ₊₁.</li><li>Theorem 3 (a | x and a | y imply a | x + y) gives a | S(n+1).</li><li>By the principle of induction the statement holds for every n ≥ 1.</li></ol><p class="qans"><b>Answer</b> Base n = 1: a | b₁ is given, and k₁b₁ is a multiple of b₁. Inductive step: assume a divides the sum up to n, then add the (n+1)-th term and use Theorem 3 on the two multiples.</p></div></li></ol></div></details>
+  <p class="lg-note"><span class="t-ar">كل الأجوبة متحقَّق منها بجدول حقيقة أو بقانون. أربعة بنود في ص 18 مطبوعة بخطأ في الأصل (مسألة 6 وأجزاؤها)، وكل بند منها في القائمة يوضح الصيغة الصحيحة.</span><span class="t-en">Every answer is checked with a truth table or a law. Four items on p.18 are misprinted in the book (Problem 6 and its parts); each one in the list shows the corrected form.</span></p>
+</section>
+</main>
+
+<p class="foot wrap"><span class="t-ar">كل ما في الصفحة مأخوذ من الكتاب: منطق ص1-25، وأعداد ص2-21.</span><span class="t-en">Everything here comes from the book: logic pp.1-25, integers pp.2-21.</span></p>
+
+<script>
+(function(){
+  var DATA = [{"set": "A", "ref": "p.11 · Problems 1", "label": "تحويل من الرموز إلى الكلام", "q": "p: Max is sulking. q: Today is my birthday. Write in words: p ∧ q", "opts": ["Max is sulking and today is my birthday.", "Max is sulking or today is my birthday.", "If Max is sulking then today is my birthday.", "Today is my birthday if and only if Max is sulking."], "ans": 0, "why": "∧ is conjunction: the compound is true only when both parts are true.", "steps": ["∧ joins two propositions with \"and\".", "p ∧ q is true only when p and q are both true.", "In words: \"Max is sulking and today is my birthday.\""]}, {"set": "A", "ref": "p.11 · Problems 1", "label": "تحويل من الرموز إلى الكلام", "q": "p: Max is sulking. q: Today is my birthday. Write in words: p ∨ q", "opts": ["Max is sulking or today is my birthday.", "Max is sulking and today is my birthday.", "If today is my birthday then Max is sulking.", "Max is not sulking or today is not my birthday."], "ans": 0, "why": "∨ is inclusive: one true part is enough, and both may be true.", "steps": ["∨ is false only when both parts are false.", "So it reads \"p or q (or both)\".", "In words: \"Max is sulking or today is my birthday.\""]}, {"set": "A", "ref": "p.11 · Problems 1", "label": "تحويل من الرموز إلى الكلام", "q": "p: Max is sulking. q: Today is my birthday. Write in words: p ⇒ q", "opts": ["If Max is sulking then today is my birthday.", "If today is my birthday then Max is sulking.", "Max is sulking if and only if today is my birthday.", "Max is sulking and today is my birthday."], "ans": 0, "why": "p ⇒ q is the conditional: p is the antecedent, q the consequent.", "steps": ["⇒ is the conditional connective.", "p is the antecedent and q is the consequent.", "In words: \"If Max is sulking, then today is my birthday.\""]}, {"set": "A", "ref": "p.11 · Problems 1", "label": "تحويل من الرموز إلى الكلام", "q": "p: Max is sulking. q: Today is my birthday. Write in words: q ↔ p", "opts": ["Today is my birthday if and only if Max is sulking.", "If Max is sulking then today is my birthday.", "Today is my birthday or Max is sulking.", "Today is my birthday and Max is sulking."], "ans": 0, "why": "↔ is the biconditional, read \"if and only if\", keeping the order of the two sides.", "steps": ["↔ says the two sides have the same truth value.", "It reads \"... if and only if ...\".", "In words: \"Today is my birthday if and only if Max is sulking.\""]}, {"set": "A", "ref": "p.11-12 · Problems 2", "label": "تحويل من الرموز إلى الكلام", "q": "p: Mary laughs, q: Sally cries, r: Jo shouts. Write in words: p → (q ⊻ r)", "opts": ["If Mary laughs, then Sally cries or Jo shouts, but not both.", "If Mary laughs, then Sally cries and Jo shouts.", "Mary laughs and Sally cries or Jo shouts.", "If Sally cries or Jo shouts, then Mary laughs."], "ans": 0, "why": "The book writes the exclusive disjunction with an underlined ∨; the outer arrow is a conditional.", "steps": ["The book prints an underlined ∨ here: that is the exclusive disjunction, true when exactly one part is true.", "So (q ⊻ r) = \"Sally cries or Jo shouts, but not both\".", "p → that gives: \"If Mary laughs, then Sally cries or Jo shouts, but not both.\"", "His own sheet wrote the same reading (\"but not both\")."]}, {"set": "A", "ref": "p.11-12 · Problems 2", "label": "تحويل من الرموز إلى الكلام", "q": "p: Mary laughs, q: Sally cries, r: Jo shouts. Write in words: (p → ¬q) ∧ (r ⇒ q)", "opts": ["If Mary laughs then Sally does not cry, and if Jo shouts then Sally cries.", "If Mary laughs then Sally cries, and if Jo shouts then Sally does not cry.", "Mary laughs and Sally does not cry, or Jo shouts and Sally cries.", "If Sally does not cry then Mary laughs, and Jo shouts if Sally cries."], "ans": 0, "why": "Two conditionals joined by ∧, with the negation on q inside the first.", "steps": ["First bracket: p → ¬q = \"If Mary laughs, then Sally does not cry.\"", "Second bracket: r ⇒ q = \"If Jo shouts, then Sally cries.\"", "The main connective is ∧, so the two sentences are joined with \"and\"."]}, {"set": "A", "ref": "p.11-12 · Problems 2", "label": "تحويل من الرموز إلى الكلام", "q": "p: Mary laughs, q: Sally cries, r: Jo shouts. Write in words: (r ∧ q) ↔ p", "opts": ["Jo shouts and Sally cries if and only if Mary laughs.", "If Jo shouts then Sally cries, and Mary laughs.", "Jo shouts or Sally cries if and only if Mary laughs.", "Mary laughs if and only if Jo does not shout."], "ans": 0, "why": "The left side is a conjunction and the whole proposition is a biconditional.", "steps": ["r ∧ q = \"Jo shouts and Sally cries\".", "The main connective ↔ adds \"... if and only if ...\".", "In words: \"Jo shouts and Sally cries if and only if Mary laughs.\""]}, {"set": "A", "ref": "p.11-12 · Problems 2", "label": "تحويل من الرموز إلى الكلام", "q": "p: Mary laughs, q: Sally cries, r: Jo shouts. Write in words: p ∨ (¬q ∨ ¬r)", "opts": ["Mary laughs, or Sally does not cry, or Jo does not shout.", "Mary laughs and Sally does not cry and Jo does not shout.", "If Mary laughs then Sally does not cry or Jo does not shout.", "Mary does not laugh, or Sally cries, or Jo shouts."], "ans": 0, "why": "∨ is associative, so the brackets read as one list of alternatives.", "steps": ["¬q = \"Sally does not cry\"; ¬r = \"Jo does not shout\".", "The inner bracket is an inclusive or of those two.", "The outer ∨ adds p to the same list of alternatives."]}, {"set": "A", "ref": "p.11-12 · Problems 2", "label": "تحويل من الرموز إلى الكلام", "q": "p: Mary laughs, q: Sally cries, r: Jo shouts. Write in words: (p ∨ r) → ¬q", "opts": ["If Mary laughs or Jo shouts, then Sally does not cry.", "If Sally does not cry, then Mary laughs or Jo shouts.", "Mary laughs or Jo shouts and Sally does not cry.", "If Mary laughs then Jo shouts, and Sally does not cry."], "ans": 0, "why": "The antecedent is a disjunction and the consequent is a negation.", "steps": ["p ∨ r = \"Mary laughs or Jo shouts\" is the antecedent.", "¬q = \"Sally does not cry\" is the consequent.", "In words: \"If Mary laughs or Jo shouts, then Sally does not cry.\""]}, {"set": "A", "ref": "p.12 · Problems 3", "label": "جدول الحقيقة", "q": "Construct the truth table of (p ∧ q) ⇒ ¬r. Which column is its last one (rows TTT, TTF, TFT, TFF, FTT, FTF, FFT, FFF)?", "opts": ["FTTTTTTT", "TTTTTTTT", "TFFFTTTT", "FTFTFTFT"], "ans": 0, "why": "False only on the row where p, q are true and r is true.", "steps": ["The antecedent p ∧ q is true only on the rows T T T and T T F.", "On T T T the consequent ¬r is false, so the conditional is false there.", "On the other seven rows the conditional is true.", "Column: F T T T T T T T"]}, {"set": "A", "ref": "p.12 · Problems 3", "label": "جدول الحقيقة", "q": "Construct the truth table of (p ⊻ r) ∧ ¬q. Which column is its last one (rows TTT, TTF, TFT, TFF, FTT, FTF, FFT, FFF)?", "opts": ["FFFTFFTF", "FTFTFTFT", "TFTFTFTF", "FFTFFTFF"], "ans": 0, "why": "The exclusive disjunction is true when p and r differ; ∧ ¬q keeps only rows with q false.", "steps": ["The book prints the underlined ∨, so this is the exclusive disjunction of p and r.", "p ⊻ r is true on T F, F T (reading p, r), false when they agree.", "∧ ¬q removes every row with q true.", "Column: F F F T F F T F"]}, {"set": "A", "ref": "p.12 · Problems 3", "label": "جدول الحقيقة", "q": "Construct the truth table of p ∧ (¬q ∨ r). Which column is its last one (rows TTT, TTF, TFT, TFF, FTT, FTF, FFT, FFF)?", "opts": ["TFTTFFFF", "TTTTFFFF", "TFFFTTTT", "FTFTFTFT"], "ans": 0, "why": "False whenever p is false, so the last four rows are all F.", "steps": ["A conjunction with p is false on every row where p is false.", "On the rows with p true, check ¬q ∨ r: false only when q is true and r is false.", "That single row is T F T, so it is the only F among the first four.", "Column: T F T T F F F F"]}, {"set": "A", "ref": "p.12 · Problems 3", "label": "جدول الحقيقة", "q": "Construct the truth table of ¬(p ∨ q) ↔ (r ∨ p). Which column is its last one (rows TTT, TTF, TFT, TFF, FTT, FTF, FFT, FFF)?", "opts": ["FFFFFFTF", "TTTTTTTF", "FTFTFTFT", "FFFFFTTT"], "ans": 0, "why": "The left side is true only on the row F F, so every other row starts with F.", "steps": ["¬(p ∨ q) is true only when p and q are both false, i.e. the last two rows.", "On those rows compare with r ∨ p: F F T gives T ≠ F, F F F gives F = F.", "So the biconditional is true on the very last row only.", "Column: F F F F F F T F"]}, {"set": "A", "ref": "p.12 · Problems 3", "label": "جدول الحقيقة", "q": "Construct the truth table of p ⇒ (¬q ∨ ¬r). Which column is its last one (rows TTT, TTF, TFT, TFF, FTT, FTF, FFT, FFF)?", "opts": ["FTTTTTTT", "TTTTTTTT", "FTFTFTFT", "TFFFTTTT"], "ans": 0, "why": "False only when p is true and both ¬q, ¬r are false, i.e. the row T T T.", "steps": ["The conditional is false only when the antecedent is true and the consequent is false.", "¬q ∨ ¬r is false only when q and r are both true.", "So the whole proposition is false on the single row T T T.", "Column: F T T T T T T T"]}, {"set": "B", "ref": "p.14 · Problems 1-9", "label": "Tautology / Contradiction", "q": "Is p → (p ∨ q) a tautology, a contradiction, or neither?", "opts": ["Tautology", "Contradiction", "Neither"], "ans": 0, "why": "The consequent already contains p, so the conditional can never be false.", "steps": ["If p is true the consequent p ∨ q is true, so the conditional is true.", "If p is false the conditional is true because its antecedent is false.", "Column: T T T T, so it is a tautology.", "Truth-table column: TTTT", "Answer: Tautology."]}, {"set": "B", "ref": "p.14 · Problems 1-9", "label": "Tautology / Contradiction", "q": "Is (p → q) ∧ (¬p ∨ q) a tautology, a contradiction, or neither?", "opts": ["Tautology", "Contradiction", "Neither"], "ans": 2, "why": "¬p ∨ q is only the expansion of p → q, so the whole thing equals p → q.", "steps": ["p → q has column T F T T.", "¬p ∨ q has the same column, so the conjunction repeats one proposition.", "T F T T mixes T and F, so it is neither a tautology nor a contradiction.", "Truth-table column: TFTT", "Answer: Neither."]}, {"set": "B", "ref": "p.14 · Problems 1-9", "label": "Tautology / Contradiction", "q": "Is (p ∨ q) ↔ (q ∨ p) a tautology, a contradiction, or neither?", "opts": ["Tautology", "Contradiction", "Neither"], "ans": 0, "why": "Both sides say the same thing, so the biconditional is always true.", "steps": ["∨ is commutative: p ∨ q and q ∨ p have the same column.", "A biconditional between equal columns is true on every row.", "Column: T T T T, so it is a tautology.", "Truth-table column: TTTT", "Answer: Tautology."]}, {"set": "B", "ref": "p.14 · Problems 1-9", "label": "Tautology / Contradiction", "q": "Is (p ∧ q) → p a tautology, a contradiction, or neither?", "opts": ["Tautology", "Contradiction", "Neither"], "ans": 0, "why": "If p ∧ q is true then p is true, so the conditional is never false.", "steps": ["The only way to falsify a conditional is a true antecedent with a false consequent.", "A true antecedent means p ∧ q is true, which already forces p true.", "So no row falsifies it: column T T T T, a tautology.", "Truth-table column: TTTT", "Answer: Tautology."]}, {"set": "B", "ref": "p.14 · Problems 1-9", "label": "Tautology / Contradiction", "q": "Is (p ∧ q) ∧ ¬(p ∨ q) a tautology, a contradiction, or neither?", "opts": ["Tautology", "Contradiction", "Neither"], "ans": 1, "why": "p ∧ q and p ∨ q can never be true at the same time.", "steps": ["For the conjunction to be true both parts must be true.", "p ∧ q true forces p ∨ q true, so its negation is false.", "No row satisfies both: column F F F F, a contradiction.", "Truth-table column: FFFF", "Answer: Contradiction."]}, {"set": "B", "ref": "p.14 · Problems 1-9", "label": "Tautology / Contradiction", "q": "Is (p → q) → (p ∧ q) a tautology, a contradiction, or neither?", "opts": ["Tautology", "Contradiction", "Neither"], "ans": 2, "why": "True only where p → q is true and p ∧ q is false, i.e. the rows T F and F T.", "steps": ["Evaluate the antecedent p → q: T F T T.", "Evaluate the consequent p ∧ q: T F F F.", "The conditional fails only where the antecedent is true and the consequent false: the row T F.", "Column: T F T T, mixed, so neither.", "Truth-table column: TTFF", "Answer: Neither."]}, {"set": "B", "ref": "p.14 · Problems 1-9", "label": "Tautology / Contradiction", "q": "Is (p ∧ q) ∧ (p ∨ ¬q) a tautology, a contradiction, or neither?", "opts": ["Tautology", "Contradiction", "Neither"], "ans": 2, "why": "It needs p and q both true, so it holds on one row only.", "steps": ["The first factor forces p and q true.", "On that row p ∨ ¬q is true as well, so the conjunction is true there.", "Every other row has a false first factor.", "Column: T F F F, so neither.", "Truth-table column: TFFF", "Answer: Neither."]}, {"set": "B", "ref": "p.14 · Problems 1-9", "label": "Tautology / Contradiction", "q": "Is (p → ¬q) ∨ (¬r → p) a tautology, a contradiction, or neither?", "opts": ["Tautology", "Contradiction", "Neither"], "ans": 0, "why": "The second disjunct is true whenever p is true, the first whenever p is false, so every row is covered.", "steps": ["¬r → p ≡ r ∨ p, which is true on every row with p true.", "p → ¬q is true on every row with p false (antecedent false).", "Every row has p true or p false, so one of the two disjuncts always holds.", "Column: T on all eight rows, a tautology.", "Truth-table column: TTTTTTTT", "Answer: Tautology."]}, {"set": "B", "ref": "p.14 · Problems 1-9", "label": "Tautology / Contradiction", "q": "Is [(p ∨ q) → ¬r] ⊻ (¬p ∨ ¬q) a tautology, a contradiction, or neither?", "opts": ["Tautology", "Contradiction", "Neither"], "ans": 2, "why": "The two sides agree on some rows and differ on others.", "steps": ["First bracket: (p ∨ q) → ¬r is false only when p ∨ q is true and r is true.", "Second bracket: ¬p ∨ ¬q is false only when p and q are both true.", "Comparing the two columns, they agree on several rows and differ on others.", "Mixed column, so neither a tautology nor a contradiction.", "Truth-table column: FTTFTFFF", "Answer: Neither."]}, {"set": "C", "ref": "p.18 · Problems 1-7", "label": "التكافؤ والاستلزام", "q": "Which proposition is logically equivalent to p → q?", "opts": ["¬p ∨ q", "p ∨ ¬q", "p ∧ ¬q", "¬p ∧ q"], "ans": 0, "why": "Verified by truth table: exactly one option has the required column.", "steps": ["p → q is false only on the row p true, q false: column T F T T.", "¬p ∨ q is false only where ¬p is false and q is false, the same row.", "Both columns are T F T T, so the two propositions are equivalent.", "This is the implication law, the workhorse of the algebra of propositions."]}, {"set": "C", "ref": "p.18 · Problems 1-7", "label": "التكافؤ والاستلزام", "q": "Which proposition is logically equivalent to ¬(p ∧ q)?", "opts": ["¬p ∨ ¬q", "¬p ∧ ¬q", "p ∨ q", "p ∧ q"], "ans": 0, "why": "Verified by truth table: exactly one option has the required column.", "steps": ["¬(p ∧ q) is true unless p and q are both true: column F T T T.", "¬p ∨ ¬q is true unless p and q are both true: the same column.", "The columns agree, so this is the first De Morgan law.", "The book prints the ∨ here with its exclusive-disjunction underline. Read as inclusive or the law is correct; read as exclusive it would fail on the row F F, so the intended connective is inclusive."]}, {"set": "C", "ref": "p.18 · Problems 1-7", "label": "التكافؤ والاستلزام", "q": "Which proposition is logically implied by p?", "opts": ["q → p", "p → q", "q", "¬q"], "ans": 0, "why": "Verified by truth table: exactly one option has the required column.", "steps": ["p ⊨ (q → p) means: on every row where p is true, q → p must also be true.", "Take a row with p true. If q is true then q → p is true; if q is false then q → p is true because its antecedent is false.", "So q → p is true on every row where p is true, and p logically implies it.", "p → q fails on the row p true, q false, and q and ¬q are not implied at all."]}, {"set": "C", "ref": "p.18 · Problems 1-7", "label": "التكافؤ والاستلزام", "q": "Which proposition is logically implied by ¬q → ¬p?", "opts": ["p → q", "q → p", "p ∧ q", "p ∨ q"], "ans": 0, "why": "Verified by truth table: exactly one option has the required column.", "steps": ["¬q → ¬p is the contrapositive of p → q.", "Expand it: ¬q → ¬p ≡ q ∨ ¬p ≡ ¬p ∨ q ≡ p → q.", "So the two are in fact equivalent, and equivalence is stronger than implication.", "Each of the other options fails on a row where ¬q → ¬p is true, so none of them is implied."]}, {"set": "C", "ref": "p.18 · Problems 1-7", "label": "التكافؤ والاستلزام", "q": "Which proposition is logically equivalent to p ⊻ q?", "opts": ["¬(p ↔ q)", "p ↔ q", "p ∧ q", "¬p ∧ ¬q"], "ans": 0, "why": "Verified by truth table: exactly one option has the required column.", "steps": ["p ⊻ q is true when exactly one of p, q is true: column F T T F.", "p ↔ q is true when they agree: column T F F T.", "Negating it flips to F T T F, the column of p ⊻ q.", "So p ⊻ q ≡ ¬(p ↔ q), which also equals (p ∧ ¬q) ∨ (¬p ∧ q)."]}, {"set": "C", "ref": "p.18 · Problems 1-7", "label": "التكافؤ والاستلزام", "q": "The book prints (p → q) ≡ ¬(p ∧ q). Which statement is the true equivalence?", "opts": ["p → q ≡ ¬(p ∧ ¬q)", "p → q ≡ ¬(p ∧ q)", "p → q ≡ p ∧ ¬q", "p → q ≡ ¬p ∧ q"], "ans": 0, "why": "Verified by truth table: exactly one option has the required column.", "steps": ["p → q has column T F T T.", "¬(p ∧ q) has column F T T T, so the printed line is wrong: it negates the wrong conjunction.", "What p → q denies is p ∧ ¬q, the row where p holds and q fails.", "¬(p ∧ ¬q) has column T F T T, so p → q ≡ ¬(p ∧ ¬q)."]}, {"set": "C", "ref": "p.18 · Problems 1-7", "label": "التكافؤ والاستلزام", "q": "The book prints (p ↔ q) ≡ ¬(p ∧ q) ∧ ¬(p ∧ q). Which statement is the true form of ¬(p ↔ q)?", "opts": ["¬(p ↔ q) ≡ (p ∧ ¬q) ∨ (¬p ∧ q)", "¬(p ↔ q) ≡ (p ∧ q) ∨ (¬p ∧ ¬q)", "¬(p ↔ q) ≡ p ∨ q", "¬(p ↔ q) ≡ ¬p ∨ ¬q"], "ans": 0, "why": "Verified by truth table: exactly one option has the required column.", "steps": ["p ↔ q is true when p and q agree: column T F F T.", "The printed right side repeats the same conjunct twice, so it collapses to ¬(p ∧ q), column F T T T. That is not p ↔ q, so the line is misprinted.", "The negation of the biconditional is true exactly when p and q disagree.", "That is (p ∧ ¬q) ∨ (¬p ∧ q), column F T T F, the exclusive disjunction."]}, {"set": "C", "ref": "p.18 · Problems 1-7", "label": "التكافؤ والاستلزام", "q": "The book prints (p ∨ q) ≡ ¬(p ∧ q). Which statement is the true equivalence?", "opts": ["p ∨ q ≡ ¬(¬p ∧ ¬q)", "p ∨ q ≡ ¬(¬p ∨ ¬q)", "p ∨ q ≡ ¬p ∧ ¬q", "p ∨ q ≡ ¬p ∨ ¬q"], "ans": 0, "why": "Verified by truth table: exactly one option has the required column.", "steps": ["¬(p ∨ q) is true only when p and q are both false: column F F F T.", "¬(p ∧ q) is column F T T T, so the printed equivalence is wrong.", "De Morgan for the disjunction: ¬(p ∨ q) ≡ ¬p ∧ ¬q, column F F F T.", "The dual law ¬(p ∧ q) ≡ ¬p ∨ ¬q is Problem 2 of this set."]}, {"set": "C", "ref": "p.18 · Problems 1-7", "label": "التكافؤ والاستلزام", "q": "The book prints (p ⊻ q) ≡ (p ∧ ¬q) ∨ (¬q ∧ p). Which statement is the true equivalence?", "opts": ["p ⊻ q ≡ (p ∧ ¬q) ∨ (¬p ∧ q)", "p ⊻ q ≡ (p ∧ ¬q) ∨ (¬q ∧ p)", "p ⊻ q ≡ (p ∧ q) ∨ (¬p ∧ ¬q)", "p ⊻ q ≡ ¬p ∧ ¬q"], "ans": 0, "why": "Verified by truth table: exactly one option has the required column.", "steps": ["The printed right side repeats the same conjunct, so it collapses to p ∧ ¬q, true on one row only.", "The exclusive disjunction is true on two rows: p true with q false, and q true with p false.", "So the two conjuncts must carry opposite negations: (p ∧ ¬q) ∨ (¬p ∧ q).", "Column check: F T T F on both sides."]}, {"set": "C", "ref": "p.18 · Problems 1-7", "label": "التكافؤ والاستلزام", "q": "With p|q = NAND, what is p|p equal to?", "opts": ["¬p", "p", "p ∧ q", "p ∨ q"], "ans": 0, "why": "Verified by truth table: exactly one option has the required column.", "steps": ["By definition p|q is false only when p and q are both true: column F T T T.", "Put q = p: p|p is false only when p is true, which is exactly ¬p.", "Column of p|p: F T, the column of ¬p.", "So NAND with equal inputs gives negation."]}, {"set": "C", "ref": "p.18 · Problems 1-7", "label": "التكافؤ والاستلزام", "q": "With p|q = NAND, what is (p|q) | (p|q) equal to?", "opts": ["p ∧ q", "¬(p ∧ q)", "p ∨ q", "¬p ∧ ¬q"], "ans": 0, "why": "Verified by truth table: exactly one option has the required column.", "steps": ["p|q = ¬(p ∧ q), column F T T T.", "Feed that value into both inputs: (p|q)|(p|q) = ¬(¬(p ∧ q) ∧ ¬(p ∧ q)) = ¬¬(p ∧ q).", "Double negation cancels, leaving p ∧ q, column T F F F.", "So NAND alone builds negation and conjunction, and therefore every connective."]}, {"set": "D", "ref": "p.25 · Problems 1-4", "label": "صحة الاستدلال", "q": "If you gamble then you are stupid. You are not stupid. Therefore you do not gamble.", "opts": ["Valid", "Invalid"], "ans": 0, "why": "Modus tollens: from p → q and ¬q, infer ¬p.", "steps": ["Let p = \"you gamble\", q = \"you are stupid\".", "Premises: p → q and ¬q.", "The only way p → q can be true with q false is p false.", "So ¬p follows: the argument is valid (modus tollens)."]}, {"set": "D", "ref": "p.25 · Problems 1-4", "label": "صحة الاستدلال", "q": "If I leave college then I will get a job in a bank. I am not leaving college. Therefore I will not get a job in a bank.", "opts": ["Valid", "Invalid"], "ans": 1, "why": "Denying the antecedent: ¬p together with p → q tells you nothing about q.", "steps": ["Let p = \"I leave college\", q = \"I get a job in a bank\".", "Premises: p → q and ¬p.", "p → q is automatically true when p is false, whatever q is.", "So q can still be true: the conclusion does not follow (denying the antecedent)."]}, {"set": "D", "ref": "p.25 · Problems 1-4", "label": "صحة الاستدلال", "q": "If I graduate in June then I will go on holiday in the summer. In the summer I will get a job or I will go on holiday. I will not go on holiday in the summer. Therefore I will not graduate in June.", "opts": ["Valid", "Invalid"], "ans": 0, "why": "The third premise contradicts the consequent of the first, so modus tollens gives the conclusion.", "steps": ["Let p = \"I graduate in June\", h = \"I go on holiday in the summer\", j = \"I get a job\".", "Premises: p → h, j ∨ h, ¬h.", "From p → h and ¬h, modus tollens gives ¬p.", "The middle premise is not even needed for the conclusion: the argument is valid."]}, {"set": "D", "ref": "p.25 · Problems 1-4", "label": "صحة الاستدلال", "q": "I shall be a lawyer or a banker, but not both. If I become a lawyer then I shall never be rich. Therefore I shall be rich only if I become a banker.", "opts": ["Valid", "Invalid"], "ans": 0, "why": "\"Rich only if banker\" means rich → banker, and the premises force that.", "steps": ["Let L = lawyer, B = banker, R = rich.", "Premises: L ⊻ B, and L → ¬R.", "The conclusion \"R only if B\" is R → B.", "If R is true then L is false (by L → ¬R), and since L ⊻ B forces one of them, B is true. So R → B holds: valid."]}, {"set": "E", "ref": "p.39 · Exercise", "label": "الاستقراء الرياضي", "q": "Using mathematical induction, prove the generalization of Theorem 3: if a | b₁, a | b₂, …, a | bₙ then a | (k₁b₁ + k₂b₂ + … + kₙbₙ) for any integers kᵢ.", "opts": ["Base n = 1: a | b₁ is given, and k₁b₁ is a multiple of b₁. Inductive step: assume a divides the sum up to n, then add the (n+1)-th term and use Theorem 3 on the two multiples.", "Base n = 1: a | k₁, since a divides every integer. Inductive step: divide both sides by a.", "Base n = 0: the empty sum is 1. Inductive step: multiply the sum by kᵢ.", "Strong induction is needed because a | bᵢ for every i must be assumed separately, and then the sum is divided term by term."], "ans": 0, "why": "Induction on n, with Theorem 3 applied to two multiples of a at each step.", "steps": ["Base case n = 1: a | b₁ is a hypothesis, and k₁b₁ = b₁ · k₁ is a multiple of b₁, so a | k₁b₁.", "Inductive hypothesis: a | (k₁b₁ + … + kₙbₙ) for some n ≥ 1.", "Inductive step: write S(n+1) = (k₁b₁ + … + kₙbₙ) + kₙ₊₁bₙ₊₁.", "Both parts are multiples of a: the first by the hypothesis, the second because a | bₙ₊₁.", "Theorem 3 (a | x and a | y imply a | x + y) gives a | S(n+1).", "By the principle of induction the statement holds for every n ≥ 1."]}];
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+  var lang = 'ar';
+  try { var sl = localStorage.getItem('ac-lang'); if (sl === 'en') lang = 'en'; } catch(e){}
+  var langBtn = $('#langBtn');
+  function applyLang(next){
+    lang = next === 'en' ? 'en' : 'ar';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+    if (langBtn){
+      langBtn.textContent = lang === 'en' ? 'عربي' : 'EN';
+      langBtn.setAttribute('aria-label', lang === 'en' ? 'عربي — التبديل إلى العربية' : 'EN — Switch to English');
+    }
+    try { localStorage.setItem('ac-lang', lang); } catch(e){}
+  }
+  if (langBtn) langBtn.addEventListener('click', function(){ applyLang(lang === 'en' ? 'ar' : 'en'); });
+  applyLang(lang);
+
+  var themeBtn = $('#themeBtn'), themeColor = $('#themeColor');
+  function paintTheme(th){
+    document.documentElement.dataset.theme = th;
+    if (themeBtn) themeBtn.setAttribute('aria-pressed', th === 'dark' ? 'true' : 'false');
+    if (themeColor) themeColor.setAttribute('content', th === 'dark' ? '#0d1211' : '#faf9f6');
+  }
+  paintTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+  if (themeBtn) themeBtn.addEventListener('click', function(){
+    var n = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    paintTheme(n);
+    try { localStorage.setItem('ac-theme', n); } catch(e){}
+  });
+
+  $$('.qs').forEach(function(list){
+    list.addEventListener('click', function(ev){
+      var btn = ev.target.closest ? ev.target.closest('.qbtn') : null;
+      if (!btn) return;
+      var li = btn.parentNode, panel = li.querySelector('.qpanel');
+      var open = li.classList.toggle('open');
+      panel.hidden = !open;
+    });
+  });
+
+  var mode = 'exam', quiz = null;
+  var setupEl = $('#setup'), runnerEl = $('#runner'), doneEl = $('#done');
+  var optsEl = $('#opts'), fbEl = $('#fb'), qtextEl = $('#qtext'), counterEl = $('#counter');
+  var pbarEl = $('#pbar'), chChip = $('#chChip'), typeChip = $('#typeChip');
+  var nextBtn = $('#nextBtn'), startBtn = $('#startBtn'), hintEl = $('#setupHint');
+
+  var HINT = {
+    exam: ['امتحان: كل الأسئلة الـ39 بترتيب الكتاب، والاختيارات ثابتة كما في الكتاب.',
+           'Exam: all 39 questions in the book\u2019s order, with the choices fixed as printed.'],
+    practice: ['تدريب: 15 سؤالًا عشوائيًا، والاختيارات مبعثرة كل مرة.',
+               'Practice: 15 random questions, choices shuffled every time.']
+  };
+  function setMode(m){
+    mode = m;
+    $$('.mode').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.mode === m)); });
+    hintEl.textContent = HINT[m][lang === 'en' ? 1 : 0];
+    if (quiz) { quiz = null; setupEl.hidden = false; runnerEl.hidden = true; doneEl.hidden = true; }
+  }
+  $$('.mode').forEach(function(b){ b.addEventListener('click', function(){ setMode(b.dataset.mode); }); });
+
+  function build(){
+    if (mode === 'exam'){
+      return { list: DATA.map(function(it){ return { it: it, order: it.opts.map(function(_, i){ return i; }) }; }),
+               i: 0, score: 0, pick: null };
+    }
+    return { list: shuffle(DATA.slice()).slice(0, 15).map(function(it){
+               return { it: it, order: shuffle(it.opts.map(function(_, i){ return i; })) };
+             }), i: 0, score: 0, pick: null };
+  }
+  function start(){
+    quiz = build();
+    setupEl.hidden = true; doneEl.hidden = true; runnerEl.hidden = false;
+    renderQ();
+  }
+  function renderQ(){
+    var q = quiz.list[quiz.i], it = q.it;
+    quiz.pick = null;
+    chChip.textContent = it.label;
+    typeChip.textContent = it.ref;
+    counterEl.textContent = (quiz.i + 1) + ' / ' + quiz.list.length;
+    pbarEl.style.width = (quiz.i / quiz.list.length * 100) + '%';
+    qtextEl.textContent = it.q;
+    optsEl.innerHTML = '';
+    fbEl.innerHTML = '';
+    fbEl.className = '';
+    var letters = ['A','B','C','D','E'];
+    q.order.forEach(function(k, pos){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt';
+      b.innerHTML = '<span class="letter">' + letters[pos] + '</span><span class="txt ltr">' + esc(it.opts[k]) + '</span>';
+      b.addEventListener('click', function(){ answer(k, b); });
+      optsEl.appendChild(b);
+    });
+    nextBtn.disabled = true;
+    nextBtn.textContent = (quiz.i === quiz.list.length - 1)
+      ? (lang === 'en' ? 'Show result' : 'اعرض النتيجة')
+      : (lang === 'en' ? 'Next' : 'التالي');
+  }
+  function answer(k, btn){
+    if (quiz.pick !== null) return;
+    quiz.pick = k;
+    var it = quiz.list[quiz.i].it;
+    var ok = k === it.ans;
+    if (ok) quiz.score++;
+    $$('#opts .opt').forEach(function(b){
+      var txt = b.querySelector('.txt');
+      var label = txt ? txt.textContent : '';
+      if (label === it.opts[it.ans]) b.classList.add('correct');
+      else if (b === btn) b.classList.add('wrong');
+      else b.classList.add('dim');
+      b.disabled = true;
+    });
+    fbEl.className = 'fb ' + (ok ? 'ok' : 'no');
+    fbEl.innerHTML = '<b>' + (ok ? (lang === 'en' ? 'Correct' : 'إجابة صحيحة')
+                                : (lang === 'en' ? 'Correct answer: ' : 'الإجابة الصح: ') + '<bdi dir="ltr">' + esc(it.opts[it.ans]) + '</bdi>')
+                     + '</b><span class="fbwhy" dir="ltr">' + esc(it.why) + '</span>';
+    nextBtn.disabled = false;
+  }
+  function finish(){
+    runnerEl.hidden = true; doneEl.hidden = false;
+    var n = quiz.list.length, s = quiz.score, pct = Math.round(s / n * 100);
+    var msg = pct >= 85 ? (lang === 'en' ? 'Excellent. You are exam ready.' : 'ممتاز. جاهز للامتحان.')
+            : pct >= 60 ? (lang === 'en' ? 'Good. Review the weak chapters.' : 'كويس، راجع الفصول الناقصة.')
+            : (lang === 'en' ? 'Start again from the chapter cards.' : 'ابدأ من كروت الشرح تاني.');
+    doneEl.innerHTML = '<div class="result"><h3>' + pct + '%</h3>'
+      + '<p class="sub">' + s + (lang === 'en' ? ' correct of ' : ' إجابة صحيحة من ') + n
+      + ' \u00b7 ' + (mode === 'exam' ? (lang === 'en' ? 'Exam' : 'امتحان') : (lang === 'en' ? 'Practice' : 'تدريب')) + '</p>'
+      + '<p class="sub">' + msg + '</p>'
+      + '<div class="actions"><button class="btn btn-primary" type="button" id="againBtn">'
+      + (lang === 'en' ? 'Try again' : 'أعد المحاولة') + '</button>'
+      + '<button class="btn btn-ghost" type="button" id="backBtn">'
+      + (lang === 'en' ? 'Change mode' : 'غيّر الوضع') + '</button></div></div>';
+    $('#againBtn').addEventListener('click', start);
+    $('#backBtn').addEventListener('click', function(){ setMode(mode); });
+  }
+  startBtn.addEventListener('click', start);
+  nextBtn.addEventListener('click', function(){
+    if (!quiz) return;
+    if (quiz.i === quiz.list.length - 1) { finish(); return; }
+    quiz.i++; renderQ();
+  });
+  $$('[data-start]').forEach(function(a){
+    a.addEventListener('click', function(){
+      setMode(a.getAttribute('data-start') === 'practice' ? 'practice' : 'exam');
+    });
+  });
+  setMode('exam');
+
+  /* ---------- video players ---------- */
+  $$('.vid .slot').forEach(function(slot){
+    var src = (slot.dataset.video || '').trim();
+    if (!src) { slot.classList.add('soon'); return; }
+    if (!slot.dataset.poster) return;
+    slot.addEventListener('click', function(){
+      if (slot.dataset.playing) return;
+      slot.dataset.playing = '1';
+      var v = document.createElement('video');
+      v.controls = true; v.playsInline = true; v.preload = 'auto';
+      v.poster = slot.dataset.poster; v.src = src;
+      v.setAttribute('playsinline', '');
+      var pb = slot.querySelector('.playbig'), ps = slot.querySelector('.poster'), du = slot.querySelector('.dur');
+      if (pb) pb.remove(); if (ps) ps.remove(); if (du) du.remove();
+      slot.appendChild(v);
+      var pr = v.play(); if (pr && pr.catch) pr.catch(function(){});
+      slot.classList.add('is-playing');
+    });
+  });
+
+  var prog = document.createElement('div');
+  prog.className = 'prog'; prog.setAttribute('aria-hidden','true');
+  document.body.appendChild(prog);
+  function paintProg(){
+    var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    prog.style.transform = 'scaleX(' + Math.min(1, Math.max(0, window.scrollY / max)) + ')';
+  }
+  window.addEventListener('scroll', paintProg, { passive: true });
+  paintProg();
+  $$('.reveal').forEach(function(el){ el.classList.add('in'); });
+})();
+</script>
+</body>
+</html>
